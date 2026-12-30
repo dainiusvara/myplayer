@@ -1,0 +1,11 @@
+*.mp4
+*.jpg
+*.wav
+*.onnx
+*.bin
+*.log
+node_modules/
+main.js
+b.js
+sherpa-onnx-*/
+__pycache__/
