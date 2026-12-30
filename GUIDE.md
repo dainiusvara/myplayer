@@ -13,3 +13,5 @@ Story rules
 - New shot about every 2 s. Heads and hands inside the frame (portrait shows little width). Captions sit at y=1330, keep key action above.
 
 Check before posting: look at the test frames AND chk.jpg, read the speech check, length, 1080x1920.
+
+Captions: always include the hashtag #fyp, on every platform (the user asked for this).
