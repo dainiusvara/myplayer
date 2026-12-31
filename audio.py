@@ -116,7 +116,7 @@ for e in M['ev']:
         x=T(.8);add(fx,t+.05,np.sin(2*np.pi*(2400*x+900*x**2))*np.exp(-x*5)*.05)
     if n=='slidep':x=T(.5);add(fx,t,noise(.5,1500,6000)*np.sin(np.pi*x/.5)*.3)
     if n=='mbark':
-        x=T(.18);f=430*np.exp(-x*5)+150;p=2*np.pi*np.cumsum(f)/SR;add(fx,t,sosfilt(butter(2,650,'low',fs=SR,output='sos'),np.sign(np.sin(p))+np.sin(p))*np.sin(np.pi*x/.18)**.7*.5)
+        x=T(.18);f=430*np.exp(-x*5)+150;p=2*np.pi*np.cumsum(f)/SR;add(fx,t,sosfilt(butter(2,650,'low',fs=SR,output='sos'),np.sign(np.sin(p))+np.sin(p))*np.sin(np.pi*x/.18)**.7*.2)
     if n=='birds':
         for i in range(6):x=T(.12);add(fx,t+i*.21,np.sin(2*np.pi*(2600*x+(3000 if i%2 else -2500)*x**2))*np.sin(np.pi*x/.12)*.09)
     if n=='grab':add(fx,t,clap()*.5);add(fx,t,kick()*.7)
