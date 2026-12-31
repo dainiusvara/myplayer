@@ -50,3 +50,8 @@ Update 2026-12-31 evening
 - huss.wav is made by tts.py (own sound, never use another creator's audio); mood.py 'huss' says when it plays.
 - A hug between a parent and a child: both look at the camera, child's head at the parent's chest, never face to face.
 - Windsor trial: only 1 YouTube upload a day (resets 08:00 UTC). Never upgrade; upload the best video and report the rest.
+
+Voice and music, fixed for EVERY video (Dainius, 2026-12-31: always the same music, voice as close as possible to the big "in this town" videos)
+- Narrator n: the free Kokoro voice am_adam with a little am_fenrir, pitch 1.18, speed .80, tone curve in voice_eq.json. This is the common AI narrator style of this trend. Do not go back to the old fenrir/puck narrator. Measured target: middle pitch about 148 Hz, 2.8-3.1 words a second (count about 110 words for 36 s), calm and serious, short full sentences, pauses of .35-.5 s, "But" and "And sometimes" before the turn. Keep the emotion values (rise, trem, breath) for the few lines that need them; the rest stays calm.
+- Never clone or imitate the voice of a real person, and never use audio cut from another creator's video.
+- Music: theme.wav, our own dark dreamy loop (theme.py makes it, setup.sh runs that). audio.py puts it under every video by itself, about 14.5 dB under the voice. mood.py still sets stop (silence before a shock) and up (louder part). Do not write new music per story.

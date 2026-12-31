@@ -4,8 +4,12 @@ k=Kokoro('kokoro.onnx','voices.bin')
 g=k.get_voice_style
 import sys
 SP=float(sys.argv[1]) if len(sys.argv)>1 else .805
-V={'c':(g('am_fenrir')*.45+g('am_puck')*.55,1.15,1.26),'n':(g('am_fenrir')*.45+g('am_puck')*.55,.90,1.26),'M':(g('am_onyx')*.7+g('bm_george')*.3,.82,.60),'g':(g('bf_emma')*.6+g('af_bella')*.4,.85,.90),'d':(g('am_onyx')*.6+g('bm_george')*.4,.92,.80),'b':(g('am_puck')*.7+g('am_adam')*.3,.86,1.24),'m':(g('af_heart'),.95,1.06),'o':(g('am_michael'),.95,.92)}
+V={'c':(g('am_adam')*.8+g('am_fenrir')*.2,1.1,1.18),'n':(g('am_adam')*.8+g('am_fenrir')*.2,.80,1.18),'M':(g('am_onyx')*.7+g('bm_george')*.3,.82,.60),'g':(g('bf_emma')*.6+g('af_bella')*.4,.85,.90),'d':(g('am_onyx')*.6+g('bm_george')*.4,.92,.80),'b':(g('am_puck')*.7+g('am_adam')*.3,.86,1.24),'m':(g('af_heart'),.95,1.06),'o':(g('am_michael'),.95,.92)}
 import script;from script import L  # script.py = the story, one entry per line: id, voice, text, pause after
+import json as _j,os
+def tone(a):
+    if not os.path.exists('voice_eq.json'):return a
+    f,db=_j.load(open('voice_eq.json'));F=np.fft.rfft(a,len(a)+4096);x=np.fft.rfftfreq(len(a)+4096,1/24000);return np.fft.irfft(F*10**(np.interp(x,f,db)/20))[:len(a)].astype('f4')
 SR=24000;t=getattr(script,'LEAD',.04);out=[];buf=[]
 for row in L:
     id,v,tx,gp=row[:4];X=row[4] if len(row)>4 else {}
@@ -18,7 +22,7 @@ for row in L:
         f0,tt=pw.harvest(a.astype('f8'),SR,f0_floor=60,f0_ceil=500);vo=f0>0
         if vo.sum()>8:
             lf=np.interp(tt,tt[vo],np.log2(f0[vo]));lf=np.convolve(np.pad(lf,12,'edge'),np.hanning(25)/np.hanning(25).sum(),'valid');lf-=np.median(lf)
-            n0=np.arange(len(a))/SR;R=np.interp(n0,tt,np.clip(lf,-.7,.7))*(X.get('rng',1.35)-1)+X.get('rise',0)/12*(n0/n0[-1]-.5)+X.get('trem',0)/12*np.sin(2*np.pi*6.3*n0)
+            n0=np.arange(len(a))/SR;R=np.interp(n0,tt,np.clip(lf,-.7,.7))*(X.get('rng',1.5)-1)+X.get('rise',0)/12*(n0/n0[-1]-.5)+X.get('trem',0)/12*np.sin(2*np.pi*6.3*n0)
             pos=np.cumsum(2.0**R);pos=pos*1.0;a=np.interp(np.arange(0,pos[-1]),pos,a).astype('f4') if False else np.interp(np.arange(int((2.0**-R).sum())),np.cumsum(2.0**-R),a).astype('f4')
             if X.get('trem'):a=a*(1-.22*(.5+.5*np.sin(2*np.pi*6.3*np.arange(len(a))/SR)))
     # squeeze long inner pauses
@@ -29,7 +33,7 @@ for row in L:
         elif s is not None:
             if j-s>int(.17*SR):keep[s+int(.085*SR):j-int(.085*SR)]=False
             s=None
-    a=a[keep];a=a*.12/np.sqrt((a**2).mean());a=np.tanh(a*1.15)
+    a=a[keep];a=tone(a) if v in 'nc' else a;a=a*.12/np.sqrt((a**2).mean());a=np.tanh(a*1.15)
     a=a*X.get('vol',1)
     if X.get('breath'):
         nb=int(.34*SR);from scipy.signal import butter,sosfilt;br=sosfilt(butter(2,[700,3800],'band',fs=SR,output='sos'),np.random.default_rng(7).standard_normal(nb))*np.sin(np.pi*np.linspace(0,1,nb))**1.5*.05*X['breath'];buf.append((t,br.astype('f4'),0));t+=.36

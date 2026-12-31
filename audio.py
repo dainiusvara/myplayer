@@ -27,7 +27,9 @@ kick=lambda:(lambda x:np.sin(2*np.pi*(46*x+5*(1-np.exp(-x*32))))*np.exp(-x*12))(
 hat=lambda a:noise(.05,7000,13000)*np.exp(-T(.05)*80)*a
 clap=lambda:noise(.14,1100,4500)*np.exp(-T(.14)*30)
 prog=MO['prog'];inw=lambda x,w:any(p<=x<q for p,q in w)
-t=0;bar=0
+import os
+TH=os.path.exists('theme.wav') and not MO.get('own_music')
+t=D if TH else 0;bar=0
 while t<D:
     rt,ch=prog[bar%4]
     for s in range(16):
@@ -149,6 +151,12 @@ for t0,d,g in MO['risers']:add(fx,t0,riser(d)*g)
 for t0,d,g in MO['winds']:add(fx,t0,wind(d,g))
 x=T(.3);add(fx,D-.45,riser(.45)*.8)
 env=np.sqrt(np.convolve(v**2,np.ones(4800)/4800,'same'));duck=1-.55*np.clip(env/.08,0,1)
-m=v*1.0+mu*.5*duck+fx*(1-.35*np.clip(env/.08,0,1))*.8
+bed=0
+if TH:  # the Loopzy theme under every video, about 14.5 dB under the voice; silent in MO['stop'], louder after MO['up']
+    th,_=sf.read('theme.wav');th=np.tile(th,int(np.ceil(N/len(th))))[:N];g=np.ones(N)
+    for p0,p1 in MO['stop']:g[max(0,int(p0*SR)):int(min(D,p1)*SR)]=0
+    g[int(min(D,MO['up'])*SR):]*=1.35;k=int(.12*SR);g=np.convolve(g,np.ones(k)/k,'same')
+    vr=np.sqrt((v[abs(v)>.01]**2).mean());bed=th*g*vr*.19/np.sqrt((th**2).mean())
+m=v*1.0+bed+mu*.5*duck+fx*(1-.35*np.clip(env/.08,0,1))*.8
 f=int(.03*SR);m[-f:]*=np.linspace(1,0,f)
 m=np.tanh(m*1.05);sf.write('mix.wav',m/np.abs(m).max()*.9,SR)
