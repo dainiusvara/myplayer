@@ -11,9 +11,10 @@ def tone(a):
     if not os.path.exists('voice_eq.json'):return a
     f,db=_j.load(open('voice_eq.json'));F=np.fft.rfft(a,len(a)+4096);x=np.fft.rfftfreq(len(a)+4096,1/24000);return np.fft.irfft(F*10**(np.interp(x,f,db)/20))[:len(a)].astype('f4')
 SR=24000;t=getattr(script,'LEAD',.04);out=[];buf=[]
+HG=.25  # seconds between huss sounds: 4 a second (Dainius: faster and higher)
 def huss3():  # one set of three from huss_one.wav (our own checked sound, tested so it never sounds like another word)
-    a,_=sf.read('huss_one.wav');a=a/np.sqrt((a**2).mean())*.13;out=np.zeros(int(1.30*SR),'f4')
-    for j in range(3):o=int(j*.42*SR);out[o:o+len(a)]+=(a*(1,.94,1.05)[j])[:len(out)-o]
+    a,_=sf.read('huss_one.wav');a=a/np.sqrt((a**2).mean())*.13;out=np.zeros(int(HG*3.15*SR),'f4')
+    for j in range(3):o=int(j*HG*SR);out[o:o+len(a)]+=(a*(1,.94,1.05)[j])[:len(out)-o]
     return np.tanh(out*1.2)
 for row in L:
     if row[1]=='h':  # ('id','h',"HUSS! HUSS! HUSS!",pause)
@@ -61,6 +62,6 @@ y=librosa.resample(m,orig_sr=SR,target_sr=16000);f,v,p=librosa.pyin(y,fmin=80,fm
 
 # crowd chant: huss.wav, the same checked sound at six pitches
 h0,_=sf.read('huss_one.wav');H=np.zeros(int(.62*SR));rr=np.random.default_rng(2)
-for pt in(.85,.95,1.0,1.1,1.2,1.32):
+for pt in(.88,.95,1.0,1.06,1.13,1.2):
     a=librosa.resample(h0.astype('f4'),orig_sr=int(SR*pt),target_sr=SR);a=a/np.sqrt((a**2).mean())*.1;o=int(rr.uniform(0,.016)*SR);a=a[:len(H)-o];H[o:o+len(a)]+=a
 sf.write('huss.wav',np.tanh(H*1.6)*.8,SR)

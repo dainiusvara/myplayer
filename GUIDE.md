@@ -77,3 +77,4 @@ Memes checked on 2026-12-31 (check again before using one, they go old fast)
 - Huss huss huss: still big, at its top now.
 - Jupiter 2011 and the "keys": top was around 24-29 Nov 2026, now old. DO NOT USE the keys: the word began as a sound-alike of an insult that tells people to hurt themselves. A fake plane or space crash recording does not fit us either.
 - huss sound: huss_one.wav (own synthetic sound, 31 Dec). The older huss sounds could be heard as another, rude word. If the sound is ever changed, run the speech check on it alone and on a set of three first, and never use a version that is heard as a word starting with p.
+- Dainius, 31 Dec: the huss must be FASTER and HIGHER. Now 4 a second, pitch about 180 Hz (HG in tts.py). Two sets of three with a gap of about .2 s between them.
