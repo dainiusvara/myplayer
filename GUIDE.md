@@ -49,3 +49,4 @@ Update 2026-12-31 evening
 - places4.js: monster() with fur and a big eye, pit() broken street, peek() manhole eye, moonOpen(), library, tag() signs over heads, bedroom door door2() with light, suitcase, keys, helmet, gold2() sparkles. engine.js: HUD=[text,colour,size] big counter, SIL=true makes momc a silhouette. window.PHOTOMODE + snap.py makes photo.jpg, the picture on the photo prop.
 - huss.wav is made by tts.py (own sound, never use another creator's audio); mood.py 'huss' says when it plays.
 - A hug between a parent and a child: both look at the camera, child's head at the parent's chest, never face to face.
+- Windsor trial: only 1 YouTube upload a day (resets 08:00 UTC). Never upgrade; upload the best video and report the rest.
