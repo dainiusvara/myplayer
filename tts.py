@@ -11,13 +11,10 @@ def tone(a):
     if not os.path.exists('voice_eq.json'):return a
     f,db=_j.load(open('voice_eq.json'));F=np.fft.rfft(a,len(a)+4096);x=np.fft.rfftfreq(len(a)+4096,1/24000);return np.fft.irfft(F*10**(np.interp(x,f,db)/20))[:len(a)].astype('f4')
 SR=24000;t=getattr(script,'LEAD',.04);out=[];buf=[]
-def huss3():  # one deadpan set of three: huss huss huss, 2.5 a second, narrator voice plus a real breath
-    from scipy.signal import butter,sosfilt
-    a,_=k.create('hˈʌs',voice=V['k'][0],speed=1.15,lang='en-us',is_phonemes=True);a=librosa.resample(a,orig_sr=int(SR*1.36),target_sr=SR);i=np.where(abs(a)>.012)[0];a=a[max(0,i[0]-60):i[-1]][:int(.36*SR)];a=a/np.sqrt((a**2).mean())*.12;a[-900:]*=np.linspace(1,0,900);a[:900]*=np.linspace(0,1,900)**1.5
-    r=np.random.default_rng(4);out=np.zeros(int(1.22*SR),'f4')
-    for j in range(3):
-        x=np.arange(int(.33*SR))/SR;br=sosfilt(butter(2,[700,3600],'band',fs=SR,output='sos'),r.standard_normal(len(x)))*np.minimum(1,x/.03)*np.exp(-x*7)*.20;o=int(j*.40*SR);b=a*(1,.94,1.04)[j];q0=int(.045*SR);out[o+q0:o+q0+len(b)]+=b[:max(0,len(out)-o-q0)];out[o:o+len(br)]+=br.astype('f4')
-    return np.tanh(out*1.3)
+def huss3():  # one set of three from huss_one.wav (our own checked sound, tested so it never sounds like another word)
+    a,_=sf.read('huss_one.wav');a=a/np.sqrt((a**2).mean())*.13;out=np.zeros(int(1.30*SR),'f4')
+    for j in range(3):o=int(j*.42*SR);out[o:o+len(a)]+=(a*(1,.94,1.05)[j])[:len(out)-o]
+    return np.tanh(out*1.2)
 for row in L:
     if row[1]=='h':  # ('id','h',"HUSS! HUSS! HUSS!",pause)
         a=huss3();out.append(dict(id=row[0],who='h',text=row[2],s=t,e=t+len(a)/SR));buf.append((t,a,0));t+=len(a)/SR+row[3];continue
@@ -62,10 +59,8 @@ for o in out:print(o['id'],round(o['s'],2),round(o['e'],2),end=' | ')
 import soundfile
 y=librosa.resample(m,orig_sr=SR,target_sr=16000);f,v,p=librosa.pyin(y,fmin=80,fmax=400,sr=16000);print('\nf0',np.nanpercentile(f,[10,50,90]))
 
-# crowd chant: huss.wav, six voices plus breath
-from scipy.signal import butter,sosfilt
-H=np.zeros(int(.62*SR));rr=np.random.default_rng(2)
-for i,(vn,pt) in enumerate([('am_adam',1.0),('am_puck',1.3),('af_bella',1.05),('am_onyx',.85),('af_heart',1.25),('am_michael',1.12)]):
-    a,_=k.create('Huss!',voice=g(vn),speed=1.25,lang='en-us');a=librosa.resample(a,orig_sr=int(SR*pt),target_sr=SR);q=np.where(abs(a)>.012)[0];a=a[q[0]:q[-1]];a=a[:int(.45*SR)];a=a/np.sqrt((a**2).mean())*.1;a[-600:]*=np.linspace(1,0,600);o=int(rr.uniform(0,.018)*SR);H[o:o+len(a)]+=a
-x=np.arange(len(H))/SR;H+=sosfilt(butter(2,[900,3200],'band',fs=SR,output='sos'),rr.standard_normal(len(H)))*np.exp(-x*13)*np.minimum(1,x/.01)*.25
+# crowd chant: huss.wav, the same checked sound at six pitches
+h0,_=sf.read('huss_one.wav');H=np.zeros(int(.62*SR));rr=np.random.default_rng(2)
+for pt in(.85,.95,1.0,1.1,1.2,1.32):
+    a=librosa.resample(h0.astype('f4'),orig_sr=int(SR*pt),target_sr=SR);a=a/np.sqrt((a**2).mean())*.1;o=int(rr.uniform(0,.016)*SR);a=a[:len(H)-o];H[o:o+len(a)]+=a
 sf.write('huss.wav',np.tanh(H*1.6)*.8,SR)
