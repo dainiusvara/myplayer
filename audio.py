@@ -38,6 +38,11 @@ while t<D:
             if s%4==0:add(mu,x,mar(ch[(s//4*3)%4]+12,1.0)*.16)
             continue
         up=x>=MO['up']
+        if MO.get('dark') and not up:
+            if s in(0,3):add(mu,x,np.sin(2*np.pi*(41+3*np.exp(-T(.3)*30))*T(.3))*np.exp(-T(.3)*11)*(.75 if s==0 else .5))
+            if s in(4,7,10,12):add(mu,x,mar(ch[(s//3+bar)%4]+12,.4)*.17)
+            if s%8==6:add(mu,x,hat(.2))
+            continue
         add(mu,x,mar(ch[[0,2,1,3,2,1,3,2][s%8]]+12+(12 if up and s%4==2 else 0),.35)*(.15 if s%2 else .2))
         if s%2==0:add(mu,x,saw(rt-12+(12 if s%8==6 else 0),.22,700,9)*.2)
         if s%4==0:add(mu,x,kick()*.55)
@@ -92,6 +97,28 @@ for e in M['ev']:
     if n=='creak':x=T(.7);f=170+130*x+25*np.sin(2*np.pi*9*x);p=2*np.pi*np.cumsum(f)/SR;add(fx,t,sosfilt(butter(2,[400,2200],'band',fs=SR,output='sos'),np.sign(np.sin(p)))*np.sin(np.pi*x/.7)*.18)
     if n=='crash':x=T(.7);add(fx,t,noise(.7,200,5000)*np.exp(-x*8)*.8);add(fx,t,kick()*.9)
     if n=='gasp':x=T(.45);add(fx,t,noise(.45,900,3800)*np.sin(np.pi*x/.45)**2*.22)
+    if n in('boom','thunder'):
+        x=T(1.9)
+        if n=='boom':add(fx,t,np.sin(2*np.pi*(36*x+10*(1-np.exp(-x*14))))*np.exp(-x*2.6)*1.0);add(fx,t,noise(1.9,60,600)*np.exp(-x*6)*.7)
+        else:add(fx,t,noise(1.9,90,2600)*np.exp(-x*3.2)*(.6+.4*np.sin(2*np.pi*7*x))*.4)
+    if n in('knock','knockL'):
+        g=.8 if n=='knock' else 1.25;x=T(.22);add(fx,t,(np.sin(2*np.pi*(125*x+4*(1-np.exp(-x*60))))*np.exp(-x*26)+noise(.22,300,1800)*np.exp(-x*60)*.8)*g)
+        for d,h in((.09,.28),(.19,.14)):add(fx,t+d,np.sin(2*np.pi*120*x)*np.exp(-x*22)*g*h)
+    if n=='rattle':
+        for i in range(9):add(fx,t+i*.055,noise(.04,900,5000)*np.exp(-T(.04)*70)*.55)
+    if n=='tock':x=T(.09);add(fx,t,np.sin(2*np.pi*1500*x)*np.exp(-x*70)*.35)
+    if n=='ghost':x=T(.9);f=520+90*np.sin(2*np.pi*1.6*x)+14*np.sin(2*np.pi*6*x);add(fx,t,np.sin(2*np.pi*np.cumsum(f)/SR)*np.sin(np.pi*x/.9)*.13)
+    if n=='drone':x=T(2.2);add(fx,t,(np.sin(2*np.pi*55*x)+.7*np.sin(2*np.pi*58.3*x)+.4*np.sin(2*np.pi*82*x))*np.sin(np.pi*x/2.2)*.26)
+    if n=='heart':
+        for d,h in((0,.95),(.16,.65)):x=T(.2);add(fx,t+d,np.sin(2*np.pi*(48*x+2*(1-np.exp(-x*40))))*np.exp(-x*16)*h)
+    if n=='shutter':
+        for d in(0,.07):add(fx,t+d,noise(.05,1800,9000)*np.exp(-T(.05)*70)*1.0)
+        x=T(.8);add(fx,t+.05,np.sin(2*np.pi*(2400*x+900*x**2))*np.exp(-x*5)*.05)
+    if n=='slidep':x=T(.5);add(fx,t,noise(.5,1500,6000)*np.sin(np.pi*x/.5)*.3)
+    if n=='mbark':
+        x=T(.18);f=430*np.exp(-x*5)+150;p=2*np.pi*np.cumsum(f)/SR;add(fx,t,sosfilt(butter(2,650,'low',fs=SR,output='sos'),np.sign(np.sin(p))+np.sin(p))*np.sin(np.pi*x/.18)**.7*.5)
+    if n=='birds':
+        for i in range(6):x=T(.12);add(fx,t+i*.21,np.sin(2*np.pi*(2600*x+(3000 if i%2 else -2500)*x**2))*np.sin(np.pi*x/.12)*.09)
     if n=='grab':add(fx,t,clap()*.5);add(fx,t,kick()*.7)
     if n=='rip':x=T(.45);add(fx,t,noise(.45,1500,9000)*(np.random.default_rng(1).random(len(x))>.4)*np.exp(-x*5)*.42);add(fx,t,wind(1.6,.4))
     if n=='shine':

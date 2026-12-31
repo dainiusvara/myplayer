@@ -1,5 +1,6 @@
 *.mp4
 *.jpg
+!photo.jpg
 *.wav
 *.onnx
 *.bin

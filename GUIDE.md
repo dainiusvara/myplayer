@@ -33,3 +33,10 @@ Picture quality (post.js)
 - cinema() adds contact shadows, blurred background, glow and colour. In a shot set DOF=0 when something far away must be sharp, or DOF=.5 for half blur. FOCUS=distance moves the sharp area.
 - Things that make it look detailed: grain and rim light (automatic on M() colours), food/costume heads with foodHead(person,'donut'|'pizza'|'broccoli'|'hotdog'|'gummy'), poof(k,x,y,z,size) for transformations, pack() for up to 240 running dogs, flock() for ducks, life() for clouds, birds and butterflies in the town by day.
 - Rendering takes about 1.3 s a frame on 2 cores, so a 38 s video needs about 15 minutes.
+
+What Dainius thinks (his own words count more than theory)
+- 2026-12-31: the food video (cute, food puns, happy music) was "boring asf". He ticked every reason: story, not funny, too calm, voice or look. He picked the mystery "The door at 3 AM" as the next one.
+- So: a mystery or real danger from the first second, a question the viewer must know the answer to, a scare that turns into a joke and a joke that turns into a scare, and a twist that changes the whole story. Dry jokes, not cute ones. Spooky is good, but no blood, no death, nothing a child could copy.
+- Voice: livelier narrator (am_fenrir + am_puck) with acting: script.py takes a 5th value per line: sp speed, pt pitch, vol, room echo. Slow and quiet before a scare, loud and fast on the shock. Second voice d = deep voice behind the door.
+- Cut every 0.8-1.5 s, use silence before a shock, then a loud hit. mood.py dark=1 gives sneaky music until "up". New sounds: boom thunder knock knockL rattle tock ghost drone heart shutter slidep mbark birds.
+- Look: places3.js has the glowing door (doorSet), bedroom at night (sky nroom), photo, camera, fake dog, empty lot; faces scream and sus; shot flags FLASH, DARK, DOORF (door frame zoom) and VOID().

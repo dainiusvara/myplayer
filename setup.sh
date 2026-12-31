@@ -1,7 +1,7 @@
 #!/bin/bash
 # Installs everything into /home/claude/g (all scripts use that path)
 set -e
-mkdir -p /home/claude/g && cp "$(dirname "$0")"/{*.py,*.js,*.html,*.sh} /home/claude/g/ && cd /home/claude/g
+mkdir -p /home/claude/g && cp "$(dirname "$0")"/{*.py,*.js,*.html,*.sh,photo.jpg} /home/claude/g/ && cd /home/claude/g
 pip install --break-system-packages -q kokoro-onnx soundfile librosa sherpa-onnx scipy playwright pillow 2>&1 | grep -v WARN || true
 B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
 [ -f voices.bin ] || curl -fsSL -o voices.bin $B/voices-v1.0.bin

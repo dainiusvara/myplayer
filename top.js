@@ -26,22 +26,24 @@ function tex(w,h,f){const c=document.createElement('canvas');c.width=w;c.height=
 function sign(p,w,h,x,y,z,f){const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshLambertMaterial({map:tex(512,Math.round(512*h/w),f),transparent:true}));m.position.set(x,y,z);p.add(m);return m}
 // faces
 const fc={};
-function face(eye,ex,mouth,blink){const k=[eye,ex,mouth,blink].join();if(fc[k])return fc[k];
+function face(eye,ex,mouth,blink,skin='#f6c9a0'){const k=[eye,ex,mouth,blink,skin].join();if(fc[k])return fc[k];
  return fc[k]=new T.MeshLambertMaterial({transparent:true,depthWrite:false,map:tex(768,768,g=>{g.scale(3,3);
-  const big=ex=='shock'?1.22:1;g.lineCap='round';
+  const big=ex=='shock'?1.22:ex=='scream'?1.38:1;g.lineCap='round';
   for(const x of[76,180]){
-   if((blink&&ex!='shock')||ex=='shut'||ex=='brave'){g.strokeStyle='#2b2033';g.lineWidth=9;g.beginPath();g.arc(x,104,22,.15*PI,.85*PI);g.stroke()}
+   if((blink&&ex!='shock'&&ex!='scream')||ex=='shut'||ex=='brave'){g.strokeStyle='#2b2033';g.lineWidth=9;g.beginPath();g.arc(x,104,22,.15*PI,.85*PI);g.stroke()}
    else{g.fillStyle='#fff';g.beginPath();g.ellipse(x,108,28*big,35*big,0,0,7);g.fill();
-    const pr=ex=='shock'?14:22;{const q=g.createRadialGradient(x,120,2,x,112,pr*1.2);q.addColorStop(0,'#ffffffcc');q.addColorStop(.25,eye);q.addColorStop(.8,eye);q.addColorStop(1,'#1a1420');g.fillStyle=q}g.beginPath();g.ellipse(x,112,pr,pr*1.2,0,0,7);g.fill();
+    const pr=ex=='shock'?12:ex=='scream'?8:ex=='sus'?17:22;{const q=g.createRadialGradient(x,120,2,x,112,pr*1.2);q.addColorStop(0,'#ffffffcc');q.addColorStop(.25,eye);q.addColorStop(.8,eye);q.addColorStop(1,'#1a1420');g.fillStyle=q}g.beginPath();g.ellipse(x,112,pr,pr*1.2,0,0,7);g.fill();
     g.fillStyle='#17101f';g.beginPath();g.ellipse(x,112,pr*.6,pr*.75,0,0,7);g.fill();
     g.fillStyle='#fff';g.beginPath();g.arc(x+8,101,7,0,7);g.fill();g.beginPath();g.arc(x-8,122,3.2,0,7);g.fill();g.strokeStyle='#2b2033';g.lineWidth=6;g.beginPath();g.ellipse(x,108,28*big,35*big,0,1.12*PI,1.88*PI);g.stroke()}
-   const s=x<128?1:-1;g.strokeStyle='#3a2618';g.lineWidth=10;g.beginPath();
-   const o=ex=='sad'?[-2,-16]:ex=='shock'?[-20,-24]:ex=='smug'?[-4,2]:[-8,-10];
+   if(ex=='sus'){g.fillStyle=skin;g.fillRect(x-34,66,68,30);g.strokeStyle='#2b2033';g.lineWidth=8;g.beginPath();g.moveTo(x-30,96);g.lineTo(x+30,96);g.stroke()}const s=x<128?1:-1;g.strokeStyle='#3a2618';g.lineWidth=10;g.beginPath();
+   const o=ex=='scream'?[-14,-34]:ex=='sus'?[2,14]:ex=='sad'?[-2,-16]:ex=='shock'?[-20,-24]:ex=='smug'?[-4,2]:[-8,-10];
    g.moveTo(x-24*s,62+o[0]);g.lineTo(x+22*s,62+o[1]);g.stroke()}
   g.fillStyle='#ff8f9a88';for(const x of[38,218]){g.beginPath();g.ellipse(x,158,18,11,0,0,7);g.fill()}
   if(ex=='sad'){g.fillStyle='#5cc3ff';g.beginPath();g.ellipse(64,160,8,13,0,0,7);g.fill()}
   g.fillStyle='#5a1a2a';g.strokeStyle='#5a1a2a';g.lineWidth=9;g.beginPath();
-  if(mouth){g.ellipse(128,190,mouth==2?25:20,mouth==2?26:13,0,0,7);g.fill();if(mouth==2){g.fillStyle='#fff';g.beginPath();g.ellipse(128,174,17,7,0,0,7);g.fill()}g.fillStyle='#ff7c8c';g.beginPath();g.ellipse(128,mouth==2?204:196,14,mouth==2?9:5,0,0,7);g.fill()}
+  if(ex=='scream'){g.ellipse(128,200,34,36,0,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.ellipse(128,174,24,8,0,0,7);g.fill();g.fillStyle='#ff7c8c';g.beginPath();g.ellipse(128,222,20,11,0,0,7);g.fill()}
+  else if(ex=='sus'&&!mouth){g.moveTo(108,196);g.quadraticCurveTo(128,186,150,194);g.stroke()}
+  else if(mouth){g.ellipse(128,190,mouth==2?25:20,mouth==2?26:13,0,0,7);g.fill();if(mouth==2){g.fillStyle='#fff';g.beginPath();g.ellipse(128,174,17,7,0,0,7);g.fill()}g.fillStyle='#ff7c8c';g.beginPath();g.ellipse(128,mouth==2?204:196,14,mouth==2?9:5,0,0,7);g.fill()}
   else if(ex=='shock'){g.ellipse(128,196,17,23,0,0,7);g.fill()}
   else if(ex=='sad'){g.arc(128,214,24,1.2*PI,1.8*PI);g.stroke()}
   else if(ex=='flat'||ex=='brave'){g.moveTo(106,192);g.lineTo(150,192);g.stroke()}
@@ -74,6 +76,7 @@ function person(p,o){const g=new T.Group();g.rotation.order='YXZ';p.add(g);const
  if(o.style=='pig'){box(h,1.08,.28,.96,hc,0,.92,-.02,.13);box(h,1.06,.5,.3,hc,0,.7,-.36,.1);box(h,.3,.6,.32,hc,-.66,.5,-.1,.12);box(h,.3,.6,.32,hc,.66,.5,-.1,.12)}
  if(o.hat=='top'){box(h,1.3,.1,1.2,0x2b2440,0,.98,0,.04);box(h,.86,.72,.8,0x2b2440,0,1.36,0,.06);box(h,.88,.16,.82,0xe23b4e,0,1.1,0,.03)}
  if(o.hat=='chef'){box(h,.94,.3,.84,0xffffff,0,1.0,0,.06);box(h,1.16,.44,1.06,0xffffff,0,1.32,0,.2)}
+ if(o.cap){box(h,1.12,.22,1.0,0xffffff,0,.98,0,.09);const a=box(h,.95,.42,.86,0x3a8dff,0,1.2,0,.16);const b2=box(h,.62,.4,.6,0x3a8dff,.2,1.46,0,.16);b2.rotation.z=-.5;const c3=box(h,.36,.55,.36,0x3a8dff,.56,1.42,0,.13);c3.rotation.z=-1.9;geo(h,new T.SphereGeometry(.15,16,12),0xffe45c,.84,1.28,0)}
  if(o.glass){for(const x of[-.2,.2]){const r=geo(h,new T.TorusGeometry(.16,.025,8,24),0x3a2a55,x,.47,.47)}box(h,.1,.03,.03,0x3a2a55,0,.48,.48,0)}
  if(o.stache)box(h,.42,.1,.08,hc,0,.28,.46,.04);
  g.visible=false;
@@ -83,10 +86,12 @@ function person(p,o){const g=new T.Group();g.rotation.order='YXZ';p.add(g);const
   aL.rotation.set(-d.aL,0,d.aLz);aR.rotation.set(-d.aR,0,d.aRz);lL.rotation.x=-d.lL;lR.rotation.x=-d.lR;
   const e=D.env[Math.floor(t*30)]||0,m=d.talk?(e>.14?2:e>.035?1:0):0;
   h.rotation.set(d.hx+(d.talk?e*.25:0),d.hy,d.hz+sin(t*1.7+id)*.025);
-  const bl=((t+id*.73)%2.7)<.1&&!d.nob;f.material=face(o.eye,d.ex,m,bl?1:0)}}}
+  const bl=((t+id*.73)%2.7)<.1&&!d.nob;f.material=face(o.eye,d.ex,m,bl?1:0,'#'+o.skin.toString(16).padStart(6,'0'))}}}
 const SK=[0xf6c9a0,0xc98a5a,0x8d5a3b,0xffdcc0];
 const OUT={
  milo:{skin:SK[0],hair:0x7a3f1d,style:'short',shirt:0x2f8cff,dark:0x1f6fd6,hood:1,stripe:0xffffff,pants:0x34406b,eye:'#3b7a3a',shoe:0xff5a4a},
+ pj:{skin:SK[0],hair:0x7a3f1d,style:'short',shirt:0x3a8dff,stripe:0xffe45c,pants:0x3a8dff,eye:'#3b7a3a',shoe:0xffffff,cap:1},
+ fake:{skin:0xd98a45,hair:0x8a4f24,style:'none',shirt:0xd98a45,pants:0xd98a45,eye:'#ff3030',shoe:0xfff3e0},
  twin:{skin:SK[0],hair:0x7a3f1d,style:'short',shirt:0xfff3d6,dark:0xe9cf8a,hood:1,stripe:0xffb52e,pants:0xd9b56a,eye:'#3b7a3a',shoe:0xffffff},
  rich:{skin:SK[3],hair:0xf0c04a,style:'spike',shirt:0xf4f4ff,stripe:0xffc93d,pants:0x5b3f9c,eye:'#3d7fc8',shades:1,boots:1},
  gran:{skin:SK[3],hair:0xd9d9e6,style:'bun',shirt:0xb06ad6,dress:1,pants:0xe8c8a8,eye:'#3d5fa8',glass:1,shoe:0xff9ec8},
