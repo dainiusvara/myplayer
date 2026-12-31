@@ -14,7 +14,7 @@ SR=24000;t=getattr(script,'LEAD',.04);out=[];buf=[]
 import hussmake as hm,json as _js
 HP=_js.load(open('huss_p.json'))  # our own huss, built from nothing by hussmake.py
 def huss3():  # one set of three: 0, .213, .401 s; sets repeat every .968 s; about 5 dB louder than the voice
-    a=hm.sets(1,**HP);return (librosa.resample(a.astype('f4'),orig_sr=48000,target_sr=SR)[:int(.90*SR)]*1.25).astype('f4')
+    a=hm.sets(1,**HP);a=librosa.resample(a.astype('f4'),orig_sr=48000,target_sr=SR)[:int(.90*SR)];return (a/abs(a).max()*.88).astype('f4')
 for row in L:
     if row[1]=='h':  # ('id','h',"HUSS! HUSS! HUSS!",pause)
         a=huss3();out.append(dict(id=row[0],who='h',text=row[2],s=t,e=t+len(a)/SR));buf.append((t,a,0));t+=len(a)/SR+row[3];continue
