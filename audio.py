@@ -50,6 +50,14 @@ while t<D:
         if s%4==2:add(mu,x,hat(.3))
     t+=4*q;bar+=1
 for t0,ms,d,g in MO['pads']:add(mu,t0,pad(ms,d,min(.5,d/3))*g)
+import os
+if MO.get('huss') and os.path.exists('huss.wav'):
+    hv,_=sf.read('huss.wav');hv=resample_poly(hv,2,1);low=np.interp(np.arange(0,len(hv),.52),np.arange(len(hv)),hv)
+    for b0 in np.arange(0,D,q):
+        for a0,b1,g0,big in MO['huss']:
+            if a0<=b0<b1 and (g0>0):
+                add(fx,b0,hv*g0*rng.uniform(.9,1.05))
+                if big:add(fx,b0,low*g0*1.2)
 def riser(d):x=T(d);return noise(d,500,5000)*(x/d)**2*.35+np.sin(2*np.pi*(180*x+260*x**2/d))*(x/d)**2*.12
 def siren(d,a):
     x=T(d);f=520+230*np.sin(2*np.pi*.75*x-1.4);p=2*np.pi*np.cumsum(f)/SR;y=np.sin(p)+.45*np.sin(2*p)+.3*np.sin(3*p);return y*np.minimum(1,x/.25)*np.minimum(1,(d-x)/.4)*a
@@ -119,6 +127,18 @@ for e in M['ev']:
         x=T(.18);f=430*np.exp(-x*5)+150;p=2*np.pi*np.cumsum(f)/SR;add(fx,t,sosfilt(butter(2,650,'low',fs=SR,output='sos'),np.sign(np.sin(p))+np.sin(p))*np.sin(np.pi*x/.18)**.7*.2)
     if n=='birds':
         for i in range(6):x=T(.12);add(fx,t+i*.21,np.sin(2*np.pi*(2600*x+(3000 if i%2 else -2500)*x**2))*np.sin(np.pi*x/.12)*.09)
+    if n in('growl','growlL'):
+        d=.9 if n=='growl' else 1.7;x=T(d);f=62+14*np.sin(np.pi*x/d);p=2*np.pi*np.cumsum(f)/SR;y=sum(np.sin(h*p)/h**.7 for h in range(1,16))*(1+.7*np.sign(np.sin(2*np.pi*23*x)));add(fx,t,sosfilt(butter(2,[70,620],'band',fs=SR,output='sos'),y)*np.sin(np.pi*x/d)**.7*(.16 if n=='growl' else .26))
+    if n=='squeak':x=T(.28);add(fx,t,np.sin(2*np.pi*(1900*x+1500*np.sin(2*np.pi*3*x)/20))*np.sin(np.pi*x/.28)*.16)
+    if n=='whimper':
+        for o in(0,.38,.72):x=T(.3);add(fx,t+o,np.sin(2*np.pi*(430*x-190*x**2)+1.4*np.sin(2*np.pi*9*x))*np.sin(np.pi*x/.3)*.24)
+    if n=='scream':
+        for i in range(5):x=T(.8);f=(620+130*i)*(1+.12*np.sin(np.pi*x/.8)+.015*np.sin(2*np.pi*(7+i)*x));y=np.sin(2*np.pi*np.cumsum(f)/SR);add(fx,t+i*.04,(y+.4*np.sin(4*np.pi*np.cumsum(f)/SR))*np.sin(np.pi*x/.8)**.6*.05)
+    if n=='beep':x=T(.09);add(fx,t,np.sign(np.sin(2*np.pi*1100*x))*np.exp(-x*22)*.13)
+    if n=='beepH':x=T(.16);add(fx,t,np.sign(np.sin(2*np.pi*1650*x))*np.exp(-x*14)*.17)
+    if n=='sneeze':x=T(.5);add(fx,t,noise(.5,900,6000)*np.exp(-x*9)*np.minimum(1,x/.01)*.8);add(fx,t-.25,noise(.25,500,2500)*np.linspace(0,1,int(.25*SR))**2*.25)
+    if n=='piano':
+        for i,m in enumerate([60,67,72,76,79]):x=T(2.4);f=hz(m);add(fx,t+i*.09,sum(np.sin(2*np.pi*f*h*x)/h**1.7*np.exp(-x*(1.3+.5*h)) for h in range(1,6))*np.minimum(1,x/.004)*.16)
     if n=='grab':add(fx,t,clap()*.5);add(fx,t,kick()*.7)
     if n=='rip':x=T(.45);add(fx,t,noise(.45,1500,9000)*(np.random.default_rng(1).random(len(x))>.4)*np.exp(-x*5)*.42);add(fx,t,wind(1.6,.4))
     if n=='shine':

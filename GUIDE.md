@@ -40,3 +40,12 @@ What Dainius thinks (his own words count more than theory)
 - Voice: livelier narrator (am_fenrir + am_puck) with acting: script.py takes a 5th value per line: sp speed, pt pitch, vol, room echo. Slow and quiet before a scare, loud and fast on the shock. Second voice d = deep voice behind the door.
 - Cut every 0.8-1.5 s, use silence before a shock, then a loud hit. mood.py dark=1 gives sneaky music until "up". New sounds: boom thunder knock knockL rattle tock ghost drone heart shutter slidep mbark birds.
 - Look: places3.js has the glowing door (doorSet), bedroom at night (sky nroom), photo, camera, fake dog, empty lot; faces scream and sus; shot flags FLASH, DARK, DOORF (door frame zoom) and VOID().
+
+Update 2026-12-31 evening
+- Dainius likes: this narrator voice, MORE emotion, more detail, memes (huss huss huss). He does not want the videos marked made for kids: write stories for everyone, teens included (memes, mystery, real feelings, dry jokes), so that setting is true. If a story is clearly made for small children, tell him instead of marking it wrong.
+- Retention of every video so far: about 44% left after 3 s, whatever the story. New tests: (1) the meme sound from frame 0, (2) a real countdown on screen from frame 0 that ends inside the video. Compare them with the door story (57% at 2 s, 15% finished) before choosing the next style.
+- Acting in script.py: rng (melody, 1.35 normal, 1.7 excited), rise (semitones up or down over the line), trem (shiver, .2-.7 when scared or crying), breath=1 (gasp first), plus sp pt vol room. LEAD = seconds before the first line.
+- Faces: joy cry fear strain huss added; gx gy = where the eyes look (-1..1); m = force the mouth 0/1/2. nob = no blink.
+- places4.js: monster() with fur and a big eye, pit() broken street, peek() manhole eye, moonOpen(), library, tag() signs over heads, bedroom door door2() with light, suitcase, keys, helmet, gold2() sparkles. engine.js: HUD=[text,colour,size] big counter, SIL=true makes momc a silhouette. window.PHOTOMODE + snap.py makes photo.jpg, the picture on the photo prop.
+- huss.wav is made by tts.py (own sound, never use another creator's audio); mood.py 'huss' says when it plays.
+- A hug between a parent and a child: both look at the camera, child's head at the parent's chest, never face to face.

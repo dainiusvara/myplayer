@@ -45,7 +45,7 @@ const trash=p=>{const g=new T.Group();p.add(g);geo(g,new T.CylinderGeometry(.36,
 const bike=p=>{const g=new T.Group();p.add(g);for(const x of[-.5,.5]){const w=geo(g,new T.TorusGeometry(.34,.05,8,24),0x2a2a36,0,.36,x);w.rotation.y=PI/2}box(g,.07,.07,1,0xff5a4a,0,.62,0,.02);box(g,.07,.55,.07,0xff5a4a,0,.62,.45,.02);box(g,.5,.06,.06,0x2a2a36,0,.95,.45,.02);box(g,.18,.08,.3,0x2a2a36,0,.82,-.3,.03);bake(g);return g};
 const mailb=(p,x,z)=>{box(p,.1,.9,.1,0x8a5a3a,x,.45,z,.02);box(p,.34,.34,.56,0x4a8fe0,x,1.05,z,.08);box(p,.05,.26,.06,0xe23b4e,x+.2,1.2,z,.01)};
 // ==== TOWN
-const tw=place('town',['milo','rich','gran','man','girl','kid','teach','mom','baker','mayor','pip','dad','mini:milo']),ts=tw.st;
+const tw=place('town',['milo','rich','gran','man','girl','kid','teach','mom','baker','mayor','pip','dad','mini:milo','momc']),ts=tw.st;
 box(ts,170,.4,170,0x5fae62,0,-.22,-20,0);box(ts,5.6,.06,120,0x565a78,0,0,-20,0);for(const x of[-3.7,3.7]){box(ts,1.9,.16,120,0xc9c0d4,x,.04,-20,.02);box(ts,.16,.2,120,0xe6deee,x-Math.sign(x)*.95,.05,-20,.02)}
 for(let i=0;i<34;i++)box(ts,.16,.02,1.3,0xffe28a,0,.045,16-i*2.6,0);for(let i=0;i<6;i++)box(ts,.5,.02,2,0xf4f0ff,-2.1+i*.84,.045,-9.5,0);
 for(let i=0;i<40;i++)for(const x of[-2.8,2.8])box(ts,1.7,.17,.03,0xa79fb8,x*1.32,.045,16-i*1.8,0);
