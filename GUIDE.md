@@ -55,3 +55,12 @@ Voice and music, fixed for EVERY video (Dainius, 2026-12-31: always the same mus
 - Narrator n: the free Kokoro voice am_adam with a little am_fenrir, pitch 1.18, speed .80, tone curve in voice_eq.json. This is the common AI narrator style of this trend. Do not go back to the old fenrir/puck narrator. Measured target: middle pitch about 148 Hz, 2.8-3.1 words a second (count about 110 words for 36 s), calm and serious, short full sentences, pauses of .35-.5 s, "But" and "And sometimes" before the turn. Keep the emotion values (rise, trem, breath) for the few lines that need them; the rest stays calm.
 - Never clone or imitate the voice of a real person, and never use audio cut from another creator's video.
 - Music: theme.wav, our own dark dreamy loop (theme.py makes it, setup.sh runs that). audio.py puts it under every video by itself, about 14.5 dB under the voice. mood.py still sets stop (silence before a shock) and up (louder part). Do not write new music per story.
+
+Huss tone (measured by others on the original huge video, used here with our own synthetic voice and sound, never its audio, script or story)
+- Voice k = deadpan narrator: flat, serious, never reacts, so the joke lands. Middle pitch about 166 Hz, about 3.4 words a second including the chants. Most sentences around 6 words, one long sentence near the end that turns the story.
+- Chant: voice h, text "HUSS! HUSS! HUSS!" = one set of three in 1.2 s, like hard breathing in training. Use two sets right after the first sentence (at about 2 s) and after later story beats, one single set to close the video. Not on every beat of the whole video.
+- Quiet music loop, music off once for a silent moment in the middle, then back.
+- Use k + h for meme and comedy stories about effort or being the odd one out. Use n (calm narrator with emotion) for mystery and sad stories. Do not mix k and n in one video.
+- Do not make a huss story every day; the trend can end. Our own rule and story every time.
+
+Numbers, 31 Dec 19:30: huss monster 778 views and 48 likes in 2 hours (6.2% likes, twice the others) but the weakest start: 65% left at 1 s, 44% at 2 s (door story 76% and 57%) and 12% finished. So the meme earns likes, but a crowd chant as the very first sound loses people. Start with the rule sentence and a clear picture, chant second.
