@@ -64,3 +64,15 @@ Huss tone (measured by others on the original huge video, used here with our own
 - Do not make a huss story every day; the trend can end. Our own rule and story every time.
 
 Numbers, 31 Dec 19:30: huss monster 778 views and 48 likes in 2 hours (6.2% likes, twice the others) but the weakest start: 65% left at 1 s, 44% at 2 s (door story 76% and 57%) and 12% finished. So the meme earns likes, but a crowd chant as the very first sound loses people. Start with the rule sentence and a clear picture, chant second.
+
+Style of the biggest "in this town" videos (research and measurements, 2026-12-31)
+- Measured on a video with 2M likes: a cut every 1.45 s on average, the camera always moves slowly, picture much darker than ours (average brightness 55 of 255, ours 86-96) but stronger colours (saturation .76, ours .60). Dark blue or purple night, and only the important thing glows. One glow colour per meaning (blue = normal, red = danger), so the picture explains the rule without words.
+- To do in our look: night scenes darker (calm(), DARK, lower hemi), one strong glowing thing per shot, wet street that mirrors the glow, floating light dust, thin fog, warm lamps against blue. Keep faces readable with a small key light.
+- One slow camera move per shot (push in, slide or slow tilt); crash zoom only on a shock. Change between close face and wide town. One shot per sentence or shorter.
+- Captions: one or two words at a time, bold, black outline, above the bottom fifth of the picture.
+- Story: strange rule in the first sentence, three steps that get worse, twist. The biggest ones are creepy rules (a monster that copies your voice) or status rules (report card decides the size of your house).
+
+Memes checked on 2026-12-31 (check again before using one, they go old fast)
+- El Silbon, the whistler: old folk legend from Venezuela and Colombia, huge since a cartoon of 20 Dec 2026 (about 40M views in nine days). Rule everybody knows: loud whistle = far away, quiet whistle = right behind you. Fresh. Use only the idea of the reversed whistle in our own story with our own creature and our own whistle melody. Never copy the cartoon, its design, its sound, and leave out the violent parts of the legend.
+- Huss huss huss: still big, at its top now.
+- Jupiter 2011 and the "keys": top was around 24-29 Nov 2026, now old. DO NOT USE the keys: the word began as a sound-alike of an insult that tells people to hurt themselves. A fake plane or space crash recording does not fit us either.
