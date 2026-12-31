@@ -11,11 +11,10 @@ def tone(a):
     if not os.path.exists('voice_eq.json'):return a
     f,db=_j.load(open('voice_eq.json'));F=np.fft.rfft(a,len(a)+4096);x=np.fft.rfftfreq(len(a)+4096,1/24000);return np.fft.irfft(F*10**(np.interp(x,f,db)/20))[:len(a)].astype('f4')
 SR=24000;t=getattr(script,'LEAD',.04);out=[];buf=[]
-HG=.25  # seconds between huss sounds: 4 a second (Dainius: faster and higher)
-def huss3():  # one set of three from huss_one.wav (our own checked sound, tested so it never sounds like another word)
-    a,_=sf.read('huss_one.wav');a=a/np.sqrt((a**2).mean())*.13;out=np.zeros(int(HG*3.15*SR),'f4')
-    for j in range(3):o=int(j*HG*SR);out[o:o+len(a)]+=(a*(1,.94,1.05)[j])[:len(out)-o]
-    return np.tanh(out*1.2)
+import hussmake as hm,json as _js
+HP=_js.load(open('huss_p.json'))  # our own huss, built from nothing by hussmake.py
+def huss3():  # one set of three: 0, .213, .401 s; sets repeat every .968 s; about 5 dB louder than the voice
+    a=hm.sets(1,**HP);return (librosa.resample(a.astype('f4'),orig_sr=48000,target_sr=SR)[:int(.90*SR)]*1.25).astype('f4')
 for row in L:
     if row[1]=='h':  # ('id','h',"HUSS! HUSS! HUSS!",pause)
         a=huss3();out.append(dict(id=row[0],who='h',text=row[2],s=t,e=t+len(a)/SR));buf.append((t,a,0));t+=len(a)/SR+row[3];continue
@@ -60,8 +59,8 @@ for o in out:print(o['id'],round(o['s'],2),round(o['e'],2),end=' | ')
 import soundfile
 y=librosa.resample(m,orig_sr=SR,target_sr=16000);f,v,p=librosa.pyin(y,fmin=80,fmax=400,sr=16000);print('\nf0',np.nanpercentile(f,[10,50,90]))
 
-# crowd chant: huss.wav, the same checked sound at six pitches
-h0,_=sf.read('huss_one.wav');H=np.zeros(int(.62*SR));rr=np.random.default_rng(2)
-for pt in(.88,.95,1.0,1.06,1.13,1.2):
-    a=librosa.resample(h0.astype('f4'),orig_sr=int(SR*pt),target_sr=SR);a=a/np.sqrt((a**2).mean())*.1;o=int(rr.uniform(0,.016)*SR);a=a[:len(H)-o];H[o:o+len(a)]+=a
-sf.write('huss.wav',np.tanh(H*1.6)*.8,SR)
+# crowd chant: huss.wav, the same sound as a small crowd (six pitches)
+H=np.zeros(int(.4*48000));rr=np.random.default_rng(2)
+for q,u in enumerate((.72,.82,.92,1.0,1.08,1.18)):
+    a=hm.huss(10+q,up=u,**HP);o=int(rr.uniform(0,.014)*48000);H[o:o+len(a)]+=a*.5
+sf.write('huss.wav',librosa.resample(np.tanh(H*1.3).astype('f4')*.8,orig_sr=48000,target_sr=SR),SR)

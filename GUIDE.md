@@ -76,5 +76,9 @@ Memes checked on 2026-12-31 (check again before using one, they go old fast)
 - El Silbon, the whistler: old folk legend from Venezuela and Colombia, huge since a cartoon of 20 Dec 2026 (about 40M views in nine days). Rule everybody knows: loud whistle = far away, quiet whistle = right behind you. Fresh. Use only the idea of the reversed whistle in our own story with our own creature and our own whistle melody. Never copy the cartoon, its design, its sound, and leave out the violent parts of the legend.
 - Huss huss huss: still big, at its top now.
 - Jupiter 2011 and the "keys": top was around 24-29 Nov 2026, now old. DO NOT USE the keys: the word began as a sound-alike of an insult that tells people to hurt themselves. A fake plane or space crash recording does not fit us either.
-- huss sound: huss_one.wav (own synthetic sound, 31 Dec). The older huss sounds could be heard as another, rude word. If the sound is ever changed, run the speech check on it alone and on a set of three first, and never use a version that is heard as a word starting with p.
-- Dainius, 31 Dec: the huss must be FASTER and HIGHER. Now 4 a second, pitch about 180 Hz (HG in tts.py). Two sets of three with a gap of about .2 s between them.
+
+Huss sound, final version (measured on a clip Dainius sent, 31 Dec; rebuilt from nothing in hussmake.py, no audio taken)
+- One huss = a short squeaky puff, not a spoken word: 0.09 s of voice where the pitch jumps from 330 to 455 Hz and falls back to 300, then a sharp s (0.08 s, about 20 dB softer). Hard start, 10 ms.
+- Three in 0.55 s (0, .213, .401 s), one set every .968 s, two sets in a row. About .3 s of silence after the sentence, about .35 s after the chant.
+- About 6 dB louder than the narrator, more than an octave above him (voice about 154 Hz). The contrast between the flat voice and the loud squeaky huss IS the joke.
+- Older huss sounds were heard as a rude word. After any change run the speech check on huss.wav and on a set of three.
