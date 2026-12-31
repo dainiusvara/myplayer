@@ -18,7 +18,7 @@ Story rules
 
 Check before posting: look at the test frames AND chk.jpg, read the speech check, length, 1080x1920.
 
-Captions: always include the hashtag #fyp, on every platform (the user asked for this).
+Captions: always include BOTH hashtags #fyp and #viral, on every platform (the user asked for this). Check for both before every post.
 
 What the numbers say (updated 2026-12-31, update this when there is new data)
 - Look at our own numbers first, every run: Windsor get_data, tiktok_organic, fields video_caption, video_views_count, video_average_time_watched, video_full_watched_rate, and video_view_retention_second with video_view_retention_percentage. Find the second where people leave and fix that in the next video. Few views = weak evidence.
