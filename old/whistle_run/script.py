@@ -1,0 +1,22 @@
+Q="HUSS! HUSS! HUSS!"
+L=[
+('w1','k',"In my town, everybody is scared of the whistle. Except me.",.30),
+('h1','h',Q,.068),('h2','h',Q,.30),
+('w2','k',"If it's loud, he's far away. If it's quiet, he's right behind you.",.30),
+('w3','k',"So at night, everyone hides. I go running.",.28),
+('h3','h',Q,.30),
+('w4','k',"My dog trains too. He's on a diet.",.45),
+('w5','k',"Then one night, I heard it. Loud.",2.05),
+('w6','k',"Then, less loud.",1.75),
+('w7','k',"Then I heard nothing. Because I was breathing too hard.",.28),
+('h4','h',Q,.068),('h5','h',Q,.30),
+('w8','k',"He was right behind me for nine miles. I never noticed.",.45),
+('w9','k',"Then he fell over.",.55),
+('m1','h',Q,.35),
+('w10','k',"He can't whistle anymore. He has no air left.",.35),
+('w11','k',"Now he trains with us, every single morning.",.28),
+('h6','h',Q,.35),
+('w12','k',"But last night, we were running, and I heard a whistle. Very, very quiet.",1.6),
+('w13','k',"And it wasn't him.",.45),
+('h7','h',Q,.05),
+]

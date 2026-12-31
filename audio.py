@@ -141,6 +141,14 @@ for e in M['ev']:
     if n=='sneeze':x=T(.5);add(fx,t,noise(.5,900,6000)*np.exp(-x*9)*np.minimum(1,x/.01)*.8);add(fx,t-.25,noise(.25,500,2500)*np.linspace(0,1,int(.25*SR))**2*.25)
     if n=='piano':
         for i,m in enumerate([60,67,72,76,79]):x=T(2.4);f=hz(m);add(fx,t+i*.09,sum(np.sin(2*np.pi*f*h*x)/h**1.7*np.exp(-x*(1.3+.5*h)) for h in range(1,6))*np.minimum(1,x/.004)*.16)
+    if n in('whis1','whis2','whis3'):
+        # our own whistle: a plain do re mi fa sol la si, the last note falls away. loud = far (echo), quiet = close (dry)
+        g,ec=dict(whis1=(.50,.55),whis2=(.20,.35),whis3=(.055,.04))[n];st=.205;y=np.zeros(int(2.6*SR))
+        for i,m in enumerate([84,86,88,89,91,93,95]):
+            d=st*1.12 if i<6 else .95;x=T(d);f=hz(m)*(1+.012*np.exp(-x*30)*-1+.006*np.sin(2*np.pi*5.6*x)*np.minimum(1,x/.12))*(1 if i<6 else 1-.05*(x/d)**2);w=np.sin(2*np.pi*np.cumsum(f)/SR)+.05*np.sin(4*np.pi*np.cumsum(f)/SR);w=w*np.minimum(1,x/.025)*np.minimum(1,(d-x)/(.03 if i<6 else .6))+sosfilt(butter(2,[1500,5200],'band',fs=SR,output='sos'),rng.standard_normal(len(x)))*.035*np.minimum(1,x/.02)*np.minimum(1,(d-x)/.05);q0=int(i*st*SR);y[q0:q0+len(w)]+=w[:len(y)-q0]
+        add(fx,t,y*g)
+        for q1 in range(1,6):add(fx,t+q1*.17,y*g*ec*.62**(q1-1))
+    if n=='step':x=T(.07);add(fx,t,(noise(.07,180,1500)*np.exp(-x*75)*.30+np.sin(2*np.pi*70*x)*np.exp(-x*55)*.25))
     if n=='grab':add(fx,t,clap()*.5);add(fx,t,kick()*.7)
     if n=='rip':x=T(.45);add(fx,t,noise(.45,1500,9000)*(np.random.default_rng(1).random(len(x))>.4)*np.exp(-x*5)*.42);add(fx,t,wind(1.6,.4))
     if n=='shine':

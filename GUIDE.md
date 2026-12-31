@@ -82,3 +82,7 @@ Huss sound, final version (measured on a clip Dainius sent, 31 Dec; rebuilt from
 - Three in 0.55 s (0, .213, .401 s), one set every .968 s, two sets in a row. About .3 s of silence after the sentence, about .35 s after the chant.
 - About 6 dB louder than the narrator, more than an octave above him (voice about 154 Hz). The contrast between the flat voice and the loud squeaky huss IS the joke.
 - Older huss sounds were heard as a rude word. After any change run the speech check on huss.wav and on a set of three.
+
+New in places5.js (whistle story): whistler() tall furry creature (run, puff, mouth, sweat, band with sneakers), notes() glowing music notes, mood8() wet lamp shine, light dust and mist, bandOn() sweatbands, eyes2() giant red eyes. In shots.js: night(z,k) = dark blue night, runM() = Milo running and doing huss exactly on the sound (hk, hmo read the h lines). Sounds whis1 loud and far, whis2, whis3 quiet and close, step. A script line of voice h with an id that starts with m is the deep tired huss.
+Mouths of creatures: dark and flat, never a pale or pink tube.
+Captions now show one or two words; huss words are exactly on the sound.

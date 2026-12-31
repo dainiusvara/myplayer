@@ -4,7 +4,7 @@ k=Kokoro('kokoro.onnx','voices.bin')
 g=k.get_voice_style
 import sys
 SP=float(sys.argv[1]) if len(sys.argv)>1 else .805
-V={'k':(g('am_adam')*.8+g('am_fenrir')*.2,.78,1.36),'c':(g('am_adam')*.8+g('am_fenrir')*.2,1.1,1.18),'n':(g('am_adam')*.8+g('am_fenrir')*.2,.80,1.18),'M':(g('am_onyx')*.7+g('bm_george')*.3,.82,.60),'g':(g('bf_emma')*.6+g('af_bella')*.4,.85,.90),'d':(g('am_onyx')*.6+g('bm_george')*.4,.92,.80),'b':(g('am_puck')*.7+g('am_adam')*.3,.86,1.24),'m':(g('af_heart'),.95,1.06),'o':(g('am_michael'),.95,.92)}
+V={'k':(g('am_adam')*.8+g('am_fenrir')*.2,.86,1.36),'c':(g('am_adam')*.8+g('am_fenrir')*.2,1.1,1.18),'n':(g('am_adam')*.8+g('am_fenrir')*.2,.80,1.18),'M':(g('am_onyx')*.7+g('bm_george')*.3,.82,.60),'g':(g('bf_emma')*.6+g('af_bella')*.4,.85,.90),'d':(g('am_onyx')*.6+g('bm_george')*.4,.92,.80),'b':(g('am_puck')*.7+g('am_adam')*.3,.86,1.24),'m':(g('af_heart'),.95,1.06),'o':(g('am_michael'),.95,.92)}
 import script;from script import L  # script.py = the story, one entry per line: id, voice, text, pause after
 import json as _j,os
 def tone(a):
@@ -17,7 +17,9 @@ def huss3():  # one set of three: 0, .213, .401 s; sets repeat every .968 s; abo
     a=hm.sets(1,**HP);a=librosa.resample(a.astype('f4'),orig_sr=48000,target_sr=SR)[:int(.90*SR)];return (a/abs(a).max()*.88).astype('f4')
 for row in L:
     if row[1]=='h':  # ('id','h',"HUSS! HUSS! HUSS!",pause)
-        a=huss3();out.append(dict(id=row[0],who='h',text=row[2],s=t,e=t+len(a)/SR));buf.append((t,a,0));t+=len(a)/SR+row[3];continue
+        a=huss3()
+        if row[0][0]=='m':a=librosa.resample(a,orig_sr=int(SR*.56),target_sr=SR)*.8  # m... = the big tired one
+        out.append(dict(id=row[0],who='h',text=row[2],s=t,e=t+len(a)/SR));buf.append((t,a,0));t+=len(a)/SR+row[3];continue
     id,v,tx,gp=row[:4];X=row[4] if len(row)>4 else {}
     st,sp,pt=V[v];sp*=X.get('sp',1);pt*=X.get('pt',1);a,_=k.create(tx,voice=st,speed=sp,lang='en-us')
     a=librosa.resample(a,orig_sr=int(SR*pt),target_sr=SR,res_type='soxr_hq')
