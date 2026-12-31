@@ -17,7 +17,8 @@ def bass(m,d=.3):t=T(d);f=hz(m);return (np.sin(2*np.pi*f*t)+.3*np.sin(4*np.pi*f*
 def noise(d,lo,hi):return sosfilt(butter(2,[lo,hi],'band',fs=SR,output='sos'),rng.standard_normal(int(d*SR)))
 
 J=json.load(open('lines.json'))['lines'];S={l['id']:l['s'] for l in J};E={l['id']:l['e'] for l in J}
-bpm=132;q=60/bpm
+from mood import mood  # mood.py: tempo, chords, quiet windows for this story
+MO=mood(S,E,D);bpm=MO['bpm'];q=60/bpm
 def saw(m,d,cut=900,dec=6):
     t=T(d);f=hz(m);x=sum(np.sin(2*np.pi*f*k*t)/k for k in range(1,9));return sosfilt(butter(2,cut,'low',fs=SR,output='sos'),x)*np.exp(-t*dec)*np.minimum(1,t/.004)
 def pad(ms,d,a=.5):
@@ -25,29 +26,25 @@ def pad(ms,d,a=.5):
 kick=lambda:(lambda x:np.sin(2*np.pi*(46*x+5*(1-np.exp(-x*32))))*np.exp(-x*12))(T(.28))
 hat=lambda a:noise(.05,7000,13000)*np.exp(-T(.05)*80)*a
 clap=lambda:noise(.14,1100,4500)*np.exp(-T(.14)*30)
-stop0,stop1=E['b4']-.05,E['b5c']+.12
-air0,air1=S['m1']-.4,S['m3']-.12
-prog=[(45,[57,60,64,69]),(41,[57,60,65,69]),(48,[55,60,64,67]),(43,[55,59,62,67])]
+prog=MO['prog'];inw=lambda x,w:any(p<=x<q for p,q in w)
 t=0;bar=0
 while t<D:
     rt,ch=prog[bar%4]
     for s in range(16):
         x=t+s*q/4
         if x>=D:break
-        if stop0<=x<stop1:continue
-        if air0<=x<air1:
+        if inw(x,MO['stop']):continue
+        if inw(x,MO['air']):
             if s%4==0:add(mu,x,mar(ch[(s//4*3)%4]+12,1.0)*.16)
             continue
-        up=x>=stop1
+        up=x>=MO['up']
         add(mu,x,mar(ch[[0,2,1,3,2,1,3,2][s%8]]+12+(12 if up and s%4==2 else 0),.35)*(.15 if s%2 else .2))
         if s%2==0:add(mu,x,saw(rt-12+(12 if s%8==6 else 0),.22,700,9)*.2)
         if s%4==0:add(mu,x,kick()*.55)
         if s%8==4:add(mu,x,clap()*.3)
         if s%4==2:add(mu,x,hat(.3))
     t+=4*q;bar+=1
-add(mu,air0,pad([57,60,64,71],air1-air0+.5,.8)*.16)
-add(mu,S['m3']-.2,pad([60,64,67,72,76],E['m4']-S['m3']+.6,.5)*.13)
-add(mu,E['m5']-.05,pad([45,51,57],1.6,.05)*.2)
+for t0,ms,d,g in MO['pads']:add(mu,t0,pad(ms,d,min(.5,d/3))*g)
 def riser(d):x=T(d);return noise(d,500,5000)*(x/d)**2*.35+np.sin(2*np.pi*(180*x+260*x**2/d))*(x/d)**2*.12
 def siren(d,a):
     x=T(d);f=520+230*np.sin(2*np.pi*.75*x-1.4);p=2*np.pi*np.cumsum(f)/SR;y=np.sin(p)+.45*np.sin(2*p)+.3*np.sin(3*p);return y*np.minimum(1,x/.25)*np.minimum(1,(d-x)/.4)*a
@@ -60,7 +57,7 @@ for e in M['ev']:
         x=T(1.5);add(fx,t,np.sin(2*np.pi*(38*x+9*(1-np.exp(-x*9))))*np.exp(-x*2.6)*.75);add(fx,t+.05,np.sin(2*np.pi*(160*x+240*x**2))*np.exp(-x*2.2)*.13)
     if n=='hit':x=T(.9);add(fx,t,np.sin(2*np.pi*(44*x+6*(1-np.exp(-x*20))))*np.exp(-x*4)*.75);add(fx,t,clap()*.35)
     if n=='siren':add(fx,t,siren(2.9,.085))
-    if n=='siren2':add(fx,t,siren(E['b5c']-t+.1,.12))
+    if n=='siren2':add(fx,t,siren(3,.12))
     if n=='boing':x=T(.5);add(fx,t-.35,np.sin(2*np.pi*(240*x+14*np.sin(2*np.pi*9*x)*np.exp(-x*4)))*np.exp(-x*6)*.25)
     if n=='bark':
         x=T(.16);f=520*np.exp(-x*5)+180;p=2*np.pi*np.cumsum(f)/SR;y=np.sign(np.sin(p))*.5+np.sin(p)+noise(.16,600,2500)*.6
@@ -68,14 +65,41 @@ for e in M['ev']:
     if n=='tick':x=T(.12);add(fx,t,np.sin(2*np.pi*1900*x)*np.exp(-x*55)*.5);y=T(.5);add(fx,t,np.sin(2*np.pi*(40*y+6*(1-np.exp(-y*20))))*np.exp(-y*7)*.8)
     if n=='moo':
         x=T(1.0);f=150+28*np.sin(np.pi*x/1.0);p=2*np.pi*np.cumsum(f)/SR;y=sum(np.sin(k*p)/k for k in range(1,12));y=sosfilt(butter(2,[180,900],'band',fs=SR,output='sos'),y);add(fx,t,y*np.sin(np.pi*x)**.6*.26)
+    if n=='drip':
+        x=T(.16);f=rng.uniform(500,900);add(fx,t,np.sin(2*np.pi*(f*x+f*4*x**2))*np.exp(-x*26)*.4)
+    if n=='squish':x=T(.4);add(fx,t,noise(.4,250,1400)*(.5+.5*np.sin(2*np.pi*22*x))*np.sin(np.pi*x/.4)*.5);add(fx,t+.3,np.sin(2*np.pi*(300*T(.1)+2500*T(.1)**2))*np.exp(-T(.1)*30)*.5)
+    if n=='bark2':
+        for o in (0,.13):x=T(.1);f=620*np.exp(-x*6)+240;y=np.sin(2*np.pi*np.cumsum(f)/SR);add(fx,t+o,y*np.sin(np.pi*x/.1)*.14)
+    if n=='whale':
+        x=T(1.1);f=210+130*np.sin(np.pi*x/1.1)**2+8*np.sin(2*np.pi*6*x);p=2*np.pi*np.cumsum(f)/SR;add(fx,t,(np.sin(p)+.4*np.sin(2*p)+.15*np.sin(3*p))*np.sin(np.pi*x/1.1)**.7*.2)
+    if n=='pling2':add(fx,t,mar(88+int(rng.integers(0,6)),.2)*.16)
+    if n=='pling':
+        for i,m in enumerate([79,84]):add(fx,t+i*.08,mar(m,.9)*.3)
+    if n=='thud':x=T(.4);add(fx,t,np.sin(2*np.pi*(55*x+5*(1-np.exp(-x*25))))*np.exp(-x*9)*.9);add(fx,t+.07,np.sin(2*np.pi*(55*x+5*(1-np.exp(-x*25))))*np.exp(-x*9)*.7);add(fx,t,clap()*.4)
+    if n=='bell':
+        x=T(1.6)
+        for f,g,dd in((523,.5,2.2),(1046,.35,3),(1254,.3,3.5),(1568,.2,4),(2093,.15,6)):add(fx,t,np.sin(2*np.pi*f*x)*np.exp(-x*dd)*g*.35*np.minimum(1,x/.002))
+    if n=='rumble':x=T(1.8);add(fx,t,noise(1.8,35,140)*np.sin(np.pi*x/1.8)**.6*1.3)
+    if n=='slide':x=T(2.6);add(fx,t,noise(2.6,900,4200)*np.sin(np.pi*x/2.6)**.5*.13);add(fx,t,np.sin(2*np.pi*(900*x-110*x**2))*np.sin(np.pi*x/2.6)*.05)
+    if n in('quack','quackL','quackG'):
+        k,du=dict(quack=(1,.2),quackL=(.6,.42),quackG=(.34,.95))[n];x=T(du);f=(330*np.exp(-x/du*.5)+20*np.sin(2*np.pi*28*x))*k;p=2*np.pi*np.cumsum(f)/SR;y=np.sign(np.sin(p))*.6+sum(np.sin(h*p)/h for h in range(1,14))*.6
+        y=sosfilt(butter(2,[700*k**.6,2300*k**.6],'band',fs=SR,output='sos'),y);add(fx,t,y*np.minimum(1,x/.012)*np.minimum(1,(du-x)/.05)*(.42 if n=='quack' else .6))
+    if n=='honk':
+        x=T(.35);f=250+90*(x>.09);p=2*np.pi*np.cumsum(f)/SR;y=sum(np.sin(h*p)/h**.6 for h in range(1,12));add(fx,t,sosfilt(butter(2,[500,1900],'band',fs=SR,output='sos'),y)*np.sin(np.pi*x/.35)**.4*.3)
+    if n=='chomp':
+        for o in (0,.17,.34):add(fx,t+o,noise(.08,400,3000)*np.exp(-T(.08)*35)*.7)
+    if n=='pop':x=T(.25);add(fx,t,np.sin(2*np.pi*(700*x-900*x**2))*np.exp(-x*22)*.8);add(fx,t,noise(.25,800,7000)*np.exp(-x*28)*.9);add(fx,t,kick()*.9)
+    if n=='creak':x=T(.7);f=170+130*x+25*np.sin(2*np.pi*9*x);p=2*np.pi*np.cumsum(f)/SR;add(fx,t,sosfilt(butter(2,[400,2200],'band',fs=SR,output='sos'),np.sign(np.sin(p)))*np.sin(np.pi*x/.7)*.18)
+    if n=='crash':x=T(.7);add(fx,t,noise(.7,200,5000)*np.exp(-x*8)*.8);add(fx,t,kick()*.9)
+    if n=='gasp':x=T(.45);add(fx,t,noise(.45,900,3800)*np.sin(np.pi*x/.45)**2*.22)
     if n=='grab':add(fx,t,clap()*.5);add(fx,t,kick()*.7)
     if n=='rip':x=T(.45);add(fx,t,noise(.45,1500,9000)*(np.random.default_rng(1).random(len(x))>.4)*np.exp(-x*5)*.42);add(fx,t,wind(1.6,.4))
     if n=='shine':
         for i,m in enumerate([72,76,79,84,88,91]):add(fx,t+i*.07,mar(m,1.1)*.2)
     if n=='choir':
         for i,m in enumerate([72,79,84]):add(fx,t+i*.05,mar(m,1.4)*.2)
-add(fx,S['b5a']-.3,riser(E['b5c']+.1-S['b5a']+.3)*.6)
-add(fx,E['b5c']+.1,wind(S['m1']-E['b5c'],.22));add(fx,S['m1']-.3,wind(S['m3']-S['m1'],.12))
+for t0,d,g in MO['risers']:add(fx,t0,riser(d)*g)
+for t0,d,g in MO['winds']:add(fx,t0,wind(d,g))
 x=T(.3);add(fx,D-.45,riser(.45)*.8)
 env=np.sqrt(np.convolve(v**2,np.ones(4800)/4800,'same'));duck=1-.55*np.clip(env/.08,0,1)
 m=v*1.0+mu*.5*duck+fx*(1-.35*np.clip(env/.08,0,1))*.8

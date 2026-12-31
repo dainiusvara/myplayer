@@ -4,37 +4,8 @@ k=Kokoro('kokoro.onnx','voices.bin')
 g=k.get_voice_style
 import sys
 SP=float(sys.argv[1]) if len(sys.argv)>1 else .805
-V={'n':(g('am_adam'),SP,1.38),'b':(g('am_puck')*.7+g('am_adam')*.3,.86,1.24)}
-L=[
-('g1','n',"In my town, gravity turns off every night at nine.",.12),
-('g2','n',"Not weaker. Off.",.22),
-('g3','n',"At eight fifty nine, a siren screams, and everybody straps in.",.15),
-('g5','n',"Beds have seatbelts.",.08),
-('g6','n',"Dogs have anchors.",.12),
-('g6b','n',"My grandma uses duct tape.",.2),
-('g7','n',"And if you forget to lock the fridge, breakfast is on the ceiling.",.22),
-('g8','n',"The rich kids have magnet boots. They just walk around like it's nothing.",.18),
-('g9','n',"Me? I have a rope. And my grandpa's bowling ball.",.3),
-('g9b','n',"It's embarrassing. But it works.",.3),
-('b1','n',"But last night, at eight fifty eight, my dog ran out the door.",.12),
-('b2','n',"I ran after him. No rope. No ball.",.15),
-('b3','n',"I caught him in the middle of the street.",.2),
-('b4','n',"And then, I heard it.",1.0),
-('b5a','n',"Three.",.28),('b5b','n',"Two.",.28),('b5c','n',"One.",.8),
-('f1','n',"My feet left the ground.",.15),
-('f2','n',"The cars got small. The houses got small.",.12),
-('f2b','n',"I passed a cow. She looked used to it.",.2),
-('f3','n',"I grabbed the last thing in town. The flag on the clock tower.",.2),
-('f4','n',"And it ripped.",.7),
-('f5','n',"I was falling up.",.35),
-('m1','n',"Now, nobody who floated away ever came back. And nobody knows why.",.25),
-('m2','n',"But when I went through the clouds, I saw lights.",.45),
-('m3','n',"Houses. Streets. A whole town, up there.",.5),
-('m4','n',"And at the edge stood a boy, holding out his hand.",.25),
-('m5','n',"He had my face.",1.0),
-('m6','n',"He said,",.05),
-('m7','b',"Hurry! Because in my town...",.12),
-]
+V={'n':(g('am_adam'),SP,1.38),'b':(g('am_puck')*.7+g('am_adam')*.3,.86,1.24),'m':(g('af_heart'),.95,1.06),'o':(g('am_michael'),.95,.92)}
+from script import L  # script.py = the story, one entry per line: id, voice, text, pause after
 SR=24000;t=.04;out=[];buf=[]
 for id,v,tx,gp in L:
     st,sp,pt=V[v];a,_=k.create(tx,voice=st,speed=sp,lang='en-us')

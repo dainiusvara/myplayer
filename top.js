@@ -22,7 +22,7 @@ function face(eye,ex,mouth,blink){const k=[eye,ex,mouth,blink].join();if(fc[k])r
  return fc[k]=new T.MeshLambertMaterial({transparent:true,map:tex(256,256,g=>{
   const big=ex=='shock'?1.22:1;g.lineCap='round';
   for(const x of[76,180]){
-   if(blink&&ex!='shock'){g.strokeStyle='#2b2033';g.lineWidth=9;g.beginPath();g.arc(x,104,22,.15*PI,.85*PI);g.stroke()}
+   if((blink&&ex!='shock')||ex=='shut'||ex=='brave'){g.strokeStyle='#2b2033';g.lineWidth=9;g.beginPath();g.arc(x,104,22,.15*PI,.85*PI);g.stroke()}
    else{g.fillStyle='#fff';g.beginPath();g.ellipse(x,108,28*big,35*big,0,0,7);g.fill();
     g.fillStyle=eye;const pr=ex=='shock'?13:21;g.beginPath();g.ellipse(x,112,pr,pr*1.2,0,0,7);g.fill();
     g.fillStyle='#17101f';g.beginPath();g.ellipse(x,112,pr*.6,pr*.75,0,0,7);g.fill();
@@ -36,7 +36,7 @@ function face(eye,ex,mouth,blink){const k=[eye,ex,mouth,blink].join();if(fc[k])r
   if(mouth){g.ellipse(128,190,mouth==2?25:20,mouth==2?26:13,0,0,7);g.fill();g.fillStyle='#ff7c8c';g.beginPath();g.ellipse(128,mouth==2?204:196,14,mouth==2?9:5,0,0,7);g.fill()}
   else if(ex=='shock'){g.ellipse(128,196,17,23,0,0,7);g.fill()}
   else if(ex=='sad'){g.arc(128,214,24,1.2*PI,1.8*PI);g.stroke()}
-  else if(ex=='flat'){g.moveTo(106,192);g.lineTo(150,192);g.stroke()}
+  else if(ex=='flat'||ex=='brave'){g.moveTo(106,192);g.lineTo(150,192);g.stroke()}
   else if(ex=='smug'){g.moveTo(104,190);g.quadraticCurveTo(136,206,156,180);g.stroke()}
   else{g.arc(128,172,30,.15*PI,.85*PI);g.stroke()}
  })})}
