@@ -153,6 +153,17 @@ for e in M['ev']:
     if n=='rip':x=T(.45);add(fx,t,noise(.45,1500,9000)*(np.random.default_rng(1).random(len(x))>.4)*np.exp(-x*5)*.42);add(fx,t,wind(1.6,.4))
     if n=='shine':
         for i,m in enumerate([72,76,79,84,88,91]):add(fx,t+i*.07,mar(m,1.1)*.2)
+    if n in('fw','fw2'):
+        g=1 if n=='fw' else .55;x=T(1.5);add(fx,t,np.sin(2*np.pi*(48*x+7*(1-np.exp(-x*22))))*np.exp(-x*5)*.55*g);add(fx,t,noise(1.5,300,2600)*np.exp(-x*7)*.34*g);cr=noise(1.5,2500,9000)*(rng.random(len(x))>.985)*6;add(fx,t+.12,sosfilt(butter(2,[1800,9000],'band',fs=SR,output='sos'),cr)*np.sin(np.pi*x/1.5)*.20*g)
+    if n=='snore':
+        for o,lo,hi in((0,120,700),(.55,500,1900)):x=T(.5);add(fx,t+o,noise(.5,lo,hi)*(.6+.4*np.sign(np.sin(2*np.pi*27*x)))*np.sin(np.pi*x/.5)*.2)
+    if n=='slurp':x=T(.45);f=900*np.exp(-x*4.5)+120;add(fx,t,np.sin(2*np.pi*np.cumsum(f)/SR)*np.sin(np.pi*x/.45)**.6*.3);add(fx,t,noise(.45,400,3000)*(x/.45)**2*.3)
+    if n=='rew':
+        for i in range(14):x=T(.05);add(fx,t+i*.055,np.sin(2*np.pi*(1500-60*i)*x)*np.exp(-x*60)*.3)
+        x=T(.9);f=900-700*x;add(fx,t,np.sin(2*np.pi*np.cumsum(f)/SR)*np.sin(np.pi*x/.9)*.07)
+    if n=='cheer':
+        for i in range(7):x=T(1.1);f=(330+75*i)*(1+.25*np.sin(np.pi*np.minimum(1,x/.7))+.01*np.sin(2*np.pi*(6+i)*x));y=np.sin(2*np.pi*np.cumsum(f)/SR);add(fx,t+i*.03,(y+.5*np.sin(4*np.pi*np.cumsum(f)/SR))*np.sin(np.pi*x/1.1)**.5*.04)
+        add(fx,t,noise(1.3,700,3600)*np.sin(np.pi*T(1.3)/1.3)**.6*.10)
     if n=='choir':
         for i,m in enumerate([72,79,84]):add(fx,t+i*.05,mar(m,1.4)*.2)
 for t0,d,g in MO['risers']:add(fx,t0,riser(d)*g)

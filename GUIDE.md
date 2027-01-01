@@ -86,3 +86,14 @@ Huss sound, final version (measured on a clip Dainius sent, 31 Dec; rebuilt from
 New in places5.js (whistle story): whistler() tall furry creature (run, puff, mouth, sweat, band with sneakers), notes() glowing music notes, mood8() wet lamp shine, light dust and mist, bandOn() sweatbands, eyes2() giant red eyes. In shots.js: night(z,k) = dark blue night, runM() = Milo running and doing huss exactly on the sound (hk, hmo read the h lines). Sounds whis1 loud and far, whis2, whis3 quiet and close, step. A script line of voice h with an id that starts with m is the deep tired huss.
 Mouths of creatures: dark and flat, never a pale or pink tube.
 Captions now show one or two words; huss words are exactly on the sound.
+
+Numbers, 1 Jan 2027 15:45 UTC (TikTok): huss monster 827 views, 10.4 s average, 11% finished, 49 likes. Door 783 views, 10.8 s, 15%. Whistle 592 views, 10.5 s, 12%, 37 likes. Melting town 704 views, 11.2 s, 10%. Ducks 475 views, 16.0 s, 16%.
+- Left at 1 / 2 / 3 / 5 / 10 s: door 75 56 45 31 22 %, whistle 69 55 46 32 22 %, huss 64 43 38 28 21 %. Almost everybody who leaves does it before second 6; after second 10 the line is nearly flat. So seconds 0-6 decide, not the ending.
+- New tests made on 1 Jan: (1) something impossible HAPPENS in the first second (reflection jumps out of the mirror; sleeping man is sucked into the clock at 0:00), (2) no "RULE #1" text or explanation, the second sentence already is a joke, (3) shorter: 35 and 39 s. Compare with the numbers above.
+
+New on 1 Jan 2027
+- places6.js: bath = bathroom with a REAL mirror: a second mirrored room behind the glass (z below 0). c.mir = mirrored Milo, flipX(person) after set() mirrors a person (the name MILO on the hoodie reads backwards), wrote(k) = HELP written on the foggy glass, starer() = creature with 24 eyes and eye drops, kitchen island isl with dishes or cakesP (pancakes), mBoard = blackboard with mirrored text. For a shot from inside the mirror the person in the real room needs ry:PI.
+- places7.js: ban(year) banner, clockAt() town clock, fw() and show() fireworks, bench + sit(), sleepDog(), zzz(), boombox, sister in three ages (sis, sisM, sisO with glasses and shawl, always yellow dress and red star clip), future(t) town with flying cars.
+- post.js: SAT = 0 makes the whole picture grey, KEEP=[[x,y,z,radius]] keeps a soft circle of colour around someone (max 2), GHOST.push(person.g) makes someone a pale ghost. Reset for every frame.
+- New sounds: fw fw2 snore slurp rew cheer. Voice g = old woman (pink captions). The running headband is off now (bMilo.visible=true in a shot to use it).
+- Two stories at once: copy /home/claude/g to /home/claude/g2 and replace the path in *.py and build.sh, then write the second story while the first one renders (about 9 minutes each).
