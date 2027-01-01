@@ -97,3 +97,5 @@ New on 1 Jan 2027
 - post.js: SAT = 0 makes the whole picture grey, KEEP=[[x,y,z,radius]] keeps a soft circle of colour around someone (max 2), GHOST.push(person.g) makes someone a pale ghost. Reset for every frame.
 - New sounds: fw fw2 snore slurp rew cheer. Voice g = old woman (pink captions). The running headband is off now (bMilo.visible=true in a shot to use it).
 - Two stories at once: copy /home/claude/g to /home/claude/g2 and replace the path in *.py and build.sh, then write the second story while the first one renders (about 9 minutes each).
+
+Sound test, 1 Jan 2027 evening: folder sound2 holds a second version of theme.py, voice_eq.json, tts.py and audio.py (narrator higher and closer, short pauses, slow original piano and strings theme in stereo, louder). Used for the moon string video after Dainius asked for a voice and music nearer to the big channels. It is NOT the standard yet: ask or wait for his yes before copying these files over the normal ones.
