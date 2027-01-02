@@ -9,6 +9,7 @@ Run `bash setup.sh`, then work in /home/claude/g. Files:
 - `asr.py out.wav 13`: speech check (wav only: first ffmpeg -i NAME.mp4 o.wav). `build.sh check`: test frames. `build.sh render NAME`: final video, about 10 minutes, run in the background.
 
 Story rules
+- READ THE LAST SECTION FIRST (PLAN FROM 2 JAN 2027); it wins over this list.
 - "In my town, ..." plus one impossible rule that can be SEEN in the first second. 34-45 s (see What the numbers say), about 3.6 words a second, short plain sentences.
 - Order: rule, 3-4 funny consequences, Milo's personal problem, he breaks the rule, danger, twist, last line loops into the first.
 - For children: no death, blood, weapons, romance, brands, real people, dares or anything dangerous a child could copy at home.
@@ -99,3 +100,16 @@ New on 1 Jan 2027
 - Two stories at once: copy /home/claude/g to /home/claude/g2 and replace the path in *.py and build.sh, then write the second story while the first one renders (about 9 minutes each).
 
 Sound test, 1 Jan 2027 evening: folder sound2 holds a second version of theme.py, voice_eq.json, tts.py and audio.py (narrator higher and closer, short pauses, slow original piano and strings theme in stereo, louder). Used for the moon string video after Dainius asked for a voice and music nearer to the big channels. It is NOT the standard yet: ask or wait for his yes before copying these files over the normal ones.
+
+PLAN FROM 2 JAN 2027: make people stay and answer (Dainius: "do something so people want to watch it more"). These rules win over older ones above when they differ.
+Numbers (TikTok, 2 Jan): 8 videos, 475-887 views each, 99% from the For You page, 0 comments and 1 share in total. Left at 1/2/3/5/10 s: mirror 81 69 57 39 31, New Year 70 56 51 43 37, moon string 80 64 52 43 31, whistle 71 56 47 32 22. Full watched 21-24% for the three newest, 11-16% for the older ones. Average watched: New Year 14.8 s (best), moon 12.6, mirror 12.5. Instagram: 1.5-1.6k views on timer, mirror, New Year and moon, 240-300 on the rest. YouTube 1.0-1.6k.
+What follows from that (ideas to test, not proven):
+1. Milo's own problem comes FIRST, in the first 4 seconds. People leave while we tell jokes about the neighbours at 3-10 s. Order now: rule + what is happening to Milo right now, then at most 2 quick jokes, then danger, choice, twist.
+2. First sentence at most 8 words. First frame = one big scared face plus the strange thing, already moving, readable as a still picture. Something happens again at 1.0, 2.0 and 3.0 s. No wide shot and no calm shot before second 5.
+3. Length 25-32 s, about 75-90 words.
+4. A strong feeling carries it: someone Milo loves is at risk (dog, sister, mom, best friend). The New Year story did that and held people longest.
+5. Every video ends on a real choice with two sides, spoken by Milo and shown as two big words at the top (P(t,'OPEN IT?','#8fe08a',..,330) and P(t+.3,'OR RUN?','#ff5a5a',..,500)). Both answers must be defendable, so people disagree. It must fit the story; then the last picture loops into the first.
+6. The caption asks the same choice in a few words ("Open it or leave it?"). No begging for likes, comments, shares or follows.
+7. Put one small odd detail in the background that is never explained (something in a window, a wrong shadow), so people watch again. Note it in stories.md.
+8. Change one big thing per video and write in stories.md what was tested. Next run: compare 3 s, 5 s, full watched and comments with the numbers above, keep what worked, drop what did not.
+Report: give Dainius one ready question per video that he can post as his own comment and pin.
