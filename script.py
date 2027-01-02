@@ -1,19 +1,16 @@
-# "My string goes straight up" 2027-01-01
+# "Something walks when time is stopped" 2027-01-02
 LEAD=.04
 L=[
-('c1','n',"In my town, everyone has a string to their best friend.",.12,dict(rng=1.45,sp=1.14)),
-('c2','n',"The mayor's string leads to a mirror.",.16,dict(rng=1.5,sp=1.06)),
-('c3','n',"My neighbor's leads to a sandwich. They're very happy.",.2,dict(rng=1.6,sp=1.06)),
-('c4','n',"Mine goes straight up.",.35,dict(sp=.98)),
-('c5','n',"Nobody knows who's up there. So at school, I eat alone.",.28,dict(sp=.98,vol=.95)),
-('c6','n',"But last night, somebody pulled.",.55,dict(sp=.93,vol=.9)),
-('c7','n',"So I pulled back.",.85,dict(sp=.95)),
-('c8','n',"Above the clouds, I saw who had the other end.",.5,dict(sp=.98,rng=1.6)),
-('c9','n',"The moon.",.6,dict(sp=.85,vol=.9,trem=.2)),
-('c10','n',"It was holding a thousand strings. All of them were cut.",.25,dict(sp=.95)),
-('c11','n',"Except mine.",.4,dict(sp=.9,vol=.9)),
-('c12','d',"Nobody ever pulled back.",.45,dict(room=.35)),
-('c13','n',"So now, we eat lunch together.",.4,dict(rng=1.7,sp=1.04)),
-('c14','n',"But this morning, I woke up with a second string.",.25,dict(sp=.95)),
-('c15','n',"And it goes under my bed.",1.3,dict(sp=.88,vol=.9,trem=.3)),
+('c1','n',"In my town, you can stop time. Once.",.2,dict(rng=1.5,sp=1.12)),
+('c2','n',"I just used mine to save my dog.",.35,dict(sp=1.06,rng=1.6)),
+('c3','n',"My neighbor wasted his on a sandwich.",.25,dict(sp=1.1,rng=1.6)),
+('c4','n',"One clap, and the world starts again.",.4,dict(sp=1.04)),
+('c5','n',"But then I saw footprints.",.3,dict(sp=.95,vol=.95)),
+('c6','n',"New ones.",.75,dict(sp=.9,vol=.9,trem=.2)),
+('c7','n',"Nobody else can move in here.",.35,dict(sp=.98,trem=.15)),
+('c8','n',"They walked around everybody.",.25,dict(sp=.98)),
+('c9','n',"And came straight to me.",.9,dict(sp=.95,vol=.95,trem=.25)),
+('c10','n',"Then my dog wagged his tail.",.8,dict(sp=.95,rng=1.7)),
+('c11','n',"If I clap, I'll see it.",.25,dict(sp=.95)),
+('c12','n',"If I don't, it stays.",1.4,dict(sp=.9,vol=.95,trem=.25)),
 ]

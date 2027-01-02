@@ -113,3 +113,12 @@ What follows from that (ideas to test, not proven):
 7. Put one small odd detail in the background that is never explained (something in a window, a wrong shadow), so people watch again. Note it in stories.md.
 8. Change one big thing per video and write in stories.md what was tested. Next run: compare 3 s, 5 s, full watched and comments with the numbers above, keep what worked, drop what did not.
 Report: give Dainius one ready question per video that he can post as his own comment and pin.
+
+New on 2 Jan 2027 (evening)
+- Numbers at 15:45 UTC (TikTok): New Year 888 views, 14.8 s average, 24% finished (best); mirror 899, 12.9 s, 22%; moon 878, 12.6 s, 23%; whistle 819, 10.8 s, 12%, 58 likes. Still 0 comments on every video. Left after 1 / 2 / 3 / 5 / 10 s: mirror 81 69 56 40 32, moon 80 64 52 43 31, New Year 70 56 51 43 37. These are the numbers to beat.
+- Both videos of this day are the first ones made with the plan above: 27 s, problem in the second sentence, end on a choice. Compare 3 s, 5 s, finished and comments with the line above. The difference between the two: rain_sister has two voices and one human mystery; stop_time has one voice, a dog and a creature.
+- places9.js: rain(z) with ground rings, fall() = socks and lost things falling, umbAt(person) umbrella, puddle(), splash(), drips(), wig; place 'home' = house front with a window and a real room behind it (people wet, dry, milo; homeL() light, run9(k) writes RUN on the glass, spoon9); SNW snow town, flakes(t) snow (fixed t = frozen in the air), froz() in old/stop_time = frozen world look, prt() and trail9() footprints, puff9(), piaAt() grand piano, clapW() shock wave, shape(k,x,z,ry,s,eye) = something invisible seen only through snowflakes.
+- People behind the window are dark unless winL is moved in front of them (see old/rain_sister).
+- New voice s = little sister (pink captions). New sounds: crunch splash rainbed freeze clap write.
+- test.sh 0 1.4 20.8 = quick sheet of only these seconds.
+- Two stories at once in g and g2: cp -r g g2 (rsync is not installed), then replace the path in *.py and build.sh. One render takes about 9 minutes.

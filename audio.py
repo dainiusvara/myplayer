@@ -103,6 +103,12 @@ for e in M['ev']:
         x=T(.35);f=250+90*(x>.09);p=2*np.pi*np.cumsum(f)/SR;y=sum(np.sin(h*p)/h**.6 for h in range(1,12));add(fx,t,sosfilt(butter(2,[500,1900],'band',fs=SR,output='sos'),y)*np.sin(np.pi*x/.35)**.4*.3)
     if n=='chomp':
         for o in (0,.17,.34):add(fx,t+o,noise(.08,400,3000)*np.exp(-T(.08)*35)*.7)
+    if n=='crunch':x=T(.2);add(fx,t,noise(.2,500,5200)*(np.random.default_rng(4).random(len(x))>.55)*np.exp(-x*16)*.95);add(fx,t,np.sin(2*np.pi*62*x)*np.exp(-x*26)*.7)
+    if n=='splash':x=T(.8);add(fx,t,noise(.8,500,7000)*np.exp(-x*7)*np.minimum(1,x/.01)*.55);add(fx,t,kick()*.9);[add(fx,t+.18+.09*i,np.sin(2*np.pi*(700+260*(i%3))*T(.07)+30*T(.07)**2)*np.exp(-T(.07)*45)*.25) for i in range(5)]
+    if n=='rainbed':x=T(6.0);add(fx,t,noise(6.0,1400,8500)*np.minimum(1,x/.5)*np.minimum(1,(6.0-x)/.5)*.030);add(fx,t,noise(6.0,200,900)*np.minimum(1,x/.5)*np.minimum(1,(6.0-x)/.5)*.03)
+    if n=='freeze':x=T(1.1);f=2600*np.exp(-x*2.4)+70;add(fx,t,np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-x*3.2)*.34);[add(fx,t+.05*i,mar(96+[0,4,7,11,14][i],.9)*.10) for i in range(5)]
+    if n=='clap':add(fx,t,clap()*1.3);add(fx,t+.012,clap()*.8);add(fx,t,kick()*.9)
+    if n=='write':x=T(.28);f=1500+900*x/.28;add(fx,t,np.sin(2*np.pi*np.cumsum(f)/SR)*np.sin(np.pi*x/.28)*.10);add(fx,t,noise(.28,2500,7000)*np.sin(np.pi*x/.28)*.12)
     if n=='pop':x=T(.25);add(fx,t,np.sin(2*np.pi*(700*x-900*x**2))*np.exp(-x*22)*.8);add(fx,t,noise(.25,800,7000)*np.exp(-x*28)*.9);add(fx,t,kick()*.9)
     if n=='creak':x=T(.7);f=170+130*x+25*np.sin(2*np.pi*9*x);p=2*np.pi*np.cumsum(f)/SR;add(fx,t,sosfilt(butter(2,[400,2200],'band',fs=SR,output='sos'),np.sign(np.sin(p)))*np.sin(np.pi*x/.7)*.18)
     if n=='crash':x=T(.7);add(fx,t,noise(.7,200,5000)*np.exp(-x*8)*.8);add(fx,t,kick()*.9)

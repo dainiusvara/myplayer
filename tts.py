@@ -4,7 +4,7 @@ k=Kokoro('kokoro.onnx','voices.bin')
 g=k.get_voice_style
 import sys
 SP=float(sys.argv[1]) if len(sys.argv)>1 else .805
-V={'k':(g('am_adam')*.8+g('am_fenrir')*.2,.86,1.36),'c':(g('am_adam')*.8+g('am_fenrir')*.2,1.1,1.18),'n':(g('am_adam')*.8+g('am_fenrir')*.2,.80,1.18),'M':(g('am_onyx')*.7+g('bm_george')*.3,.82,.60),'g':(g('bf_emma')*.6+g('af_bella')*.4,.85,.90),'d':(g('am_onyx')*.6+g('bm_george')*.4,.92,.80),'b':(g('am_puck')*.7+g('am_adam')*.3,.86,1.24),'m':(g('af_heart'),.95,1.06),'o':(g('am_michael'),.95,.92)}
+V={'s':(g('af_sky')*.5+g('af_bella')*.5,.84,1.30),'k':(g('am_adam')*.8+g('am_fenrir')*.2,.86,1.36),'c':(g('am_adam')*.8+g('am_fenrir')*.2,1.1,1.18),'n':(g('am_adam')*.8+g('am_fenrir')*.2,.80,1.18),'M':(g('am_onyx')*.7+g('bm_george')*.3,.82,.60),'g':(g('bf_emma')*.6+g('af_bella')*.4,.85,.90),'d':(g('am_onyx')*.6+g('bm_george')*.4,.92,.80),'b':(g('am_puck')*.7+g('am_adam')*.3,.86,1.24),'m':(g('af_heart'),.95,1.06),'o':(g('am_michael'),.95,.92)}
 import script;from script import L  # script.py = the story, one entry per line: id, voice, text, pause after
 import json as _j,os
 def tone(a):
