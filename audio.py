@@ -182,6 +182,6 @@ if TH:  # the Loopzy theme under every video, about 14.5 dB under the voice; sil
     for p0,p1 in MO['stop']:g[max(0,int(p0*SR)):int(min(D,p1)*SR)]=0
     g[int(min(D,MO['up'])*SR):]*=1.35;k=int(.12*SR);g=np.convolve(g,np.ones(k)/k,'same')
     vr=np.sqrt((v[abs(v)>.01]**2).mean());bed=th*g*vr*.19/np.sqrt((th**2).mean())
-m=v*1.0+bed+mu*.5*duck+fx*(1-.35*np.clip(env/.08,0,1))*.8
+m=v*1.0+bed+mu*.5*duck+fx*(1-.72*np.clip(env/.08,0,1))*.75
 f=int(.03*SR);m[-f:]*=np.linspace(1,0,f)
-m=np.tanh(m*1.05);sf.write('mix.wav',m/np.abs(m).max()*.9,SR)
+sf.write('mix.wav',m/np.abs(m).max()*.9,SR,subtype='FLOAT')

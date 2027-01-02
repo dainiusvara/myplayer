@@ -1,6 +1,6 @@
 # How to make a Loopzy video
 Run `bash setup.sh`, then work in /home/claude/g. Files:
-- `script.py`: the story, list L, one entry per line: id, voice (n = narrator Milo, b = boy, m = mom, o = old man), text, pause after. `tts.py` turns it into voice.wav and lines.json (narrator = free Kokoro voice am_adam slowed and then sped up 1.38x with the pitch; keep it). It speaks 3.6-3.8 words a second, so 38 s needs about 130 words.
+- `script.py`: the story, list L, one entry per line: id, voice (n = narrator Milo, b = boy, m = mom, o = old man), text, pause after. `tts.py` turns it into voice.wav and lines.json (narrator = free Kokoro voice am_adam slowed and then settings in the fixed voice section). Speed: see the fixed voice section.
 - `mood.py`: music for the story: bpm, chords, quiet windows (stop = silence, air = soft), pads, risers, wind. `audio.py` holds the sounds; sfx names: drop hit whoosh siren boing bark bark2 moo whale drip squish pling thud bell rumble slide quack quackL quackG honk chomp pop creak crash gasp shine.
 - `top.js`: 3D helpers and characters (OUT); faces: happy shock sad flat smug shut brave. `world.js`: town, room, kitchen, cloud; skies night dusk day dawn cloud, plus in (indoors) and in2 (indoors, dawn outside).
 - `places2.js`: sky (balloon houses, melting street gooS), slide, mroom (Milo's bedroom with window and closet), bakery with cake, class; whale bus, paper plane, ducks (flock, bigDuck), goose, crack, popcorn cart, feathers.
@@ -45,7 +45,7 @@ What Dainius thinks (his own words count more than theory)
 Update 2026-12-31 evening
 - Dainius likes: this narrator voice, MORE emotion, more detail, memes (huss huss huss). He does not want the videos marked made for kids: write stories for everyone, teens included (memes, mystery, real feelings, dry jokes), so that setting is true. If a story is clearly made for small children, tell him instead of marking it wrong.
 - Retention of every video so far: about 44% left after 3 s, whatever the story. New tests: (1) the meme sound from frame 0, (2) a real countdown on screen from frame 0 that ends inside the video. Compare them with the door story (57% at 2 s, 15% finished) before choosing the next style.
-- Acting in script.py: rng (melody, 1.35 normal, 1.7 excited), rise (semitones up or down over the line), trem (shiver, .2-.7 when scared or crying), breath=1 (gasp first), plus sp pt vol room. LEAD = seconds before the first line.
+- Acting in script.py (only for voices other than n and s, see the fixed voice section): rng (melody, 1.35 normal, 1.7 excited), rise (semitones up or down over the line), trem (shiver, .2-.7 when scared or crying), breath=1 (gasp first), plus sp pt vol room. LEAD = seconds before the first line.
 - Faces: joy cry fear strain huss added; gx gy = where the eyes look (-1..1); m = force the mouth 0/1/2. nob = no blink.
 - places4.js: monster() with fur and a big eye, pit() broken street, peek() manhole eye, moonOpen(), library, tag() signs over heads, bedroom door door2() with light, suitcase, keys, helmet, gold2() sparkles. engine.js: HUD=[text,colour,size] big counter, SIL=true makes momc a silhouette. window.PHOTOMODE + snap.py makes photo.jpg, the picture on the photo prop.
 - huss.wav is made by tts.py (own sound, never use another creator's audio); mood.py 'huss' says when it plays.
@@ -53,7 +53,7 @@ Update 2026-12-31 evening
 - Windsor trial: only 1 YouTube upload a day (resets 08:00 UTC). Never upgrade; upload the best video and report the rest.
 
 Voice and music, fixed for EVERY video (Dainius, 2026-12-31: always the same music, voice as close as possible to the big "in this town" videos)
-- Narrator n: the free Kokoro voice am_adam with a little am_fenrir, pitch 1.18, speed .80, tone curve in voice_eq.json. This is the common AI narrator style of this trend. Do not go back to the old fenrir/puck narrator. Measured target: middle pitch about 148 Hz, 2.8-3.1 words a second (count about 110 words for 36 s), calm and serious, short full sentences, pauses of .35-.5 s, "But" and "And sometimes" before the turn. Keep the emotion values (rise, trem, breath) for the few lines that need them; the rest stays calm.
+- Narrator n (Dainius chose this on 2 Jan 2027: the old one was too slow and sounded distorted): the free Kokoro voice am_adam with a little am_fenrir, pitch 1.10, speed 1.06, tone curve in voice_eq.json. Clean: tts.py does no pitch bending, shiver or saturation for n and s, so rng, rise and trem do nothing for them. Make feeling with words, sp (0.95-1.08, never slower), vol and pauses. Measured: 4.4 words a second inside a sentence, 3.5 with pauses, so about 75 words = 21-22 s. Pauses .2-.35 s, only before a shock .6-.95 s.
 - Never clone or imitate the voice of a real person, and never use audio cut from another creator's video.
 - Music: theme.wav, our own dark dreamy loop (theme.py makes it, setup.sh runs that). audio.py puts it under every video by itself, about 14.5 dB under the voice. mood.py still sets stop (silence before a shock) and up (louder part). Do not write new music per story.
 
@@ -99,14 +99,14 @@ New on 1 Jan 2027
 - New sounds: fw fw2 snore slurp rew cheer. Voice g = old woman (pink captions). The running headband is off now (bMilo.visible=true in a shot to use it).
 - Two stories at once: copy /home/claude/g to /home/claude/g2 and replace the path in *.py and build.sh, then write the second story while the first one renders (about 9 minutes each).
 
-Sound test, 1 Jan 2027 evening: folder sound2 holds a second version of theme.py, voice_eq.json, tts.py and audio.py (narrator higher and closer, short pauses, slow original piano and strings theme in stereo, louder). Used for the moon string video after Dainius asked for a voice and music nearer to the big channels. It is NOT the standard yet: ask or wait for his yes before copying these files over the normal ones.
+Sound test, 1 Jan 2027 evening: folder sound2 holds a second version of theme.py, voice_eq.json, tts.py and audio.py (narrator higher and closer, short pauses, slow original piano and strings theme in stereo, louder). Used for the moon string video after Dainius asked for a voice and music nearer to the big channels. Not used: on 2 Jan 2027 he chose the faster clean voice instead. Do not copy these files over the normal ones.
 
 PLAN FROM 2 JAN 2027: make people stay and answer (Dainius: "do something so people want to watch it more"). These rules win over older ones above when they differ.
 Numbers (TikTok, 2 Jan): 8 videos, 475-887 views each, 99% from the For You page, 0 comments and 1 share in total. Left at 1/2/3/5/10 s: mirror 81 69 57 39 31, New Year 70 56 51 43 37, moon string 80 64 52 43 31, whistle 71 56 47 32 22. Full watched 21-24% for the three newest, 11-16% for the older ones. Average watched: New Year 14.8 s (best), moon 12.6, mirror 12.5. Instagram: 1.5-1.6k views on timer, mirror, New Year and moon, 240-300 on the rest. YouTube 1.0-1.6k.
 What follows from that (ideas to test, not proven):
 1. Milo's own problem comes FIRST, in the first 4 seconds. People leave while we tell jokes about the neighbours at 3-10 s. Order now: rule + what is happening to Milo right now, then at most 2 quick jokes, then danger, choice, twist.
 2. First sentence at most 8 words. First frame = one big scared face plus the strange thing, already moving, readable as a still picture. Something happens again at 1.0, 2.0 and 3.0 s. No wide shot and no calm shot before second 5.
-3. Length 25-32 s, about 75-90 words.
+3. Length 21-28 s, about 75-95 words with the faster voice.
 4. A strong feeling carries it: someone Milo loves is at risk (dog, sister, mom, best friend). The New Year story did that and held people longest.
 5. Every video ends on a real choice with two sides, spoken by Milo and shown as two big words at the top (P(t,'OPEN IT?','#8fe08a',..,330) and P(t+.3,'OR RUN?','#ff5a5a',..,500)). Both answers must be defendable, so people disagree. It must fit the story; then the last picture loops into the first.
 6. The caption asks the same choice in a few words ("Open it or leave it?"). No begging for likes, comments, shares or follows.
@@ -122,3 +122,5 @@ New on 2 Jan 2027 (evening)
 - New voice s = little sister (pink captions). New sounds: crunch splash rainbed freeze clap write.
 - test.sh 0 1.4 20.8 = quick sheet of only these seconds.
 - Two stories at once in g and g2: cp -r g g2 (rsync is not installed), then replace the path in *.py and build.sh. One render takes about 9 minutes.
+- Mix: effects go down 72% while somebody talks, no saturation, one fixed gain plus a limiter in build.sh (no loudnorm). Keep low drones and thunder off the words. Run the speech check on the finished mp4, not only on voice.wav: every word must be understood. Avoid short unclear words ("it's socks" was heard as "sucks").
+- shots.js may set const TS: it speeds up the time l inside each shot (old/rain_sister and old/stop_time use it because they were timed for the slower voice). New stories do not need it.

@@ -4,7 +4,7 @@ k=Kokoro('kokoro.onnx','voices.bin')
 g=k.get_voice_style
 import sys
 SP=float(sys.argv[1]) if len(sys.argv)>1 else .805
-V={'s':(g('af_sky')*.5+g('af_bella')*.5,.84,1.30),'k':(g('am_adam')*.8+g('am_fenrir')*.2,.86,1.36),'c':(g('am_adam')*.8+g('am_fenrir')*.2,1.1,1.18),'n':(g('am_adam')*.8+g('am_fenrir')*.2,.80,1.18),'M':(g('am_onyx')*.7+g('bm_george')*.3,.82,.60),'g':(g('bf_emma')*.6+g('af_bella')*.4,.85,.90),'d':(g('am_onyx')*.6+g('bm_george')*.4,.92,.80),'b':(g('am_puck')*.7+g('am_adam')*.3,.86,1.24),'m':(g('af_heart'),.95,1.06),'o':(g('am_michael'),.95,.92)}
+V={'s':(g('af_bella')*.6+g('af_sky')*.4,1.02,1.16),'k':(g('am_adam')*.8+g('am_fenrir')*.2,.86,1.36),'c':(g('am_adam')*.8+g('am_fenrir')*.2,1.1,1.18),'n':(g('am_adam')*.8+g('am_fenrir')*.2,1.06,1.10),'M':(g('am_onyx')*.7+g('bm_george')*.3,.82,.60),'g':(g('bf_emma')*.6+g('af_bella')*.4,.85,.90),'d':(g('am_onyx')*.6+g('bm_george')*.4,.92,.80),'b':(g('am_puck')*.7+g('am_adam')*.3,.86,1.24),'m':(g('af_heart'),.95,1.06),'o':(g('am_michael'),.95,.92)}
 import script;from script import L  # script.py = the story, one entry per line: id, voice, text, pause after
 import json as _j,os
 def tone(a):
@@ -25,7 +25,7 @@ for row in L:
     a=librosa.resample(a,orig_sr=int(SR*pt),target_sr=SR,res_type='soxr_hq')
     i=np.where(abs(a)>.012)[0];a=a[max(0,i[0]-240):i[-1]+700]
     # acting without a vocoder: stretch the natural melody (rng), slide (rise, semitones), shiver (trem)
-    if v!='c':
+    if v not in 'cns':
         import pyworld as pw
         f0,tt=pw.harvest(a.astype('f8'),SR,f0_floor=60,f0_ceil=500);vo=f0>0
         if vo.sum()>8:
@@ -41,7 +41,7 @@ for row in L:
         elif s is not None:
             if j-s>int(.17*SR):keep[s+int(.085*SR):j-int(.085*SR)]=False
             s=None
-    a=a[keep];a=tone(a) if v in 'nck' else a;a=a*.12/np.sqrt((a**2).mean());a=np.tanh(a*1.15)
+    a=a[keep];a=tone(a) if v in 'nck' else a;a=a*.12/np.sqrt((a**2).mean());a=a*1.1 if v in 'ns' else np.tanh(a*1.15)
     a=a*X.get('vol',1)
     if X.get('breath'):
         nb=int(.34*SR);from scipy.signal import butter,sosfilt;br=sosfilt(butter(2,[700,3800],'band',fs=SR,output='sos'),np.random.default_rng(7).standard_normal(nb))*np.sin(np.pi*np.linspace(0,1,nb))**1.5*.05*X['breath'];buf.append((t,br.astype('f4'),0));t+=.36

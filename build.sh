@@ -7,6 +7,7 @@ python3 audio.py || exit 1; rm -f p0.mp4 p1.mp4
 python3 ren.py 0 2 > r0.log 2>&1 & python3 ren.py 1 2 > r1.log 2>&1 & wait
 [ -f p0.mp4 ] && [ -f p1.mp4 ] || { cat r0.log r1.log; exit 1; }
 printf "file p0.mp4\nfile p1.mp4\n" > l.txt
-ffmpeg -y -loglevel error -f concat -i l.txt -i mix.wav -map 0:v -map 1:a -c:v copy -af loudnorm=I=-14:TP=-1.5 -ar 48000 -c:a aac -b:a 192k -movflags +faststart "$2.mp4"
+G=$(ffmpeg -hide_banner -i mix.wav -af ebur128 -f null - 2>&1 | grep "I:" | tail -1 | awk '{print -14-$2}')
+ffmpeg -y -loglevel error -f concat -i l.txt -i mix.wav -map 0:v -map 1:a -c:v copy -af "volume=${G}dB,alimiter=limit=0.70:attack=4:release=80:level=false" -ar 48000 -c:a aac -b:a 192k -movflags +faststart "$2.mp4"
 ffmpeg -y -loglevel error -i "$2.mp4" -vf "fps=1/2.6,scale=216:-1,tile=8x3" -frames:v 1 chk.jpg
 ffprobe -v error -show_entries stream=codec_name,width,height,duration -of compact "$2.mp4"; echo RENDERED
